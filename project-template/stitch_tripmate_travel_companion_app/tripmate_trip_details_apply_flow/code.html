@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TripMate - Amsterdam Weekend Escape</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed": "#3d0600",
+            "inverse-surface": "#223145",
+            "surface-container": "#e6eeff",
+            "surface-tint": "#0059c5",
+            "on-secondary-fixed": "#141c25",
+            "surface-bright": "#f8f9ff",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "secondary-container": "#dae3ef",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#d8e2ff",
+            "secondary": "#565f69",
+            "on-tertiary-container": "#fffbff",
+            "surface-variant": "#d4e3fd",
+            "error": "#ba1a1a",
+            "on-background": "#0d1c2f",
+            "surface-dim": "#ccdbf4",
+            "primary": "#0057c1",
+            "on-primary-fixed-variant": "#004397",
+            "tertiary": "#9c3e2a",
+            "background": "#f8f9ff",
+            "on-surface": "#0d1c2f",
+            "outline-variant": "#c2c6d5",
+            "primary-fixed-dim": "#aec6ff",
+            "inverse-on-surface": "#eaf1ff",
+            "on-primary-fixed": "#001a43",
+            "outline": "#727785",
+            "secondary-fixed": "#dae3ef",
+            "on-primary-container": "#fefcff",
+            "tertiary-fixed-dim": "#ffb4a4",
+            "on-tertiary-fixed-variant": "#7f2a17",
+            "tertiary-fixed": "#ffdad3",
+            "on-surface-variant": "#424753",
+            "surface-container-highest": "#d4e3fd",
+            "surface": "#f8f9ff",
+            "on-primary": "#ffffff",
+            "surface-container-high": "#dce9ff",
+            "on-secondary-fixed-variant": "#3f4851",
+            "primary-container": "#2e70df",
+            "tertiary-container": "#bb5640",
+            "inverse-primary": "#aec6ff",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#5c656f",
+            "secondary-fixed-dim": "#bec7d3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xl": "2.5rem",
+            "margin-mobile": "1.25rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "gutter-mobile": "1rem"
+          },
+          "fontFamily": {
+            "title-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "title-sm": ["1rem", { "lineHeight": "1.375rem", "fontWeight": "600" }],
+            "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["0.875rem", { "lineHeight": "1.125rem", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-lg-mobile": ["1.625rem", { "lineHeight": "2.125rem", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "title-md": ["1.125rem", { "lineHeight": "1.5rem", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "label-sm": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .card-shadow-resting {
+      box-shadow: 0 4px 20px -2px rgba(25, 40, 59, 0.04), 0 2px 6px -1px rgba(25, 40, 59, 0.02);
+    }
+    .card-shadow-hover {
+      box-shadow: 0 12px 32px -4px rgba(57, 121, 232, 0.08), 0 4px 12px -2px rgba(25, 40, 59, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col font-body-md selection:bg-surface-variant selection:text-primary">
+<!-- ==================== TOP NAVIGATION ==================== -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/90 dark:bg-inverse-surface/90 backdrop-blur-md border-b border-outline-variant/30 dark:border-outline/20 shadow-sm dark:shadow-none">
+<div class="max-w-7xl mx-auto px-margin h-18 py-3 flex items-center justify-between">
+<!-- Brand Logo & Global Search -->
+<div class="flex items-center gap-space-lg">
+<a class="text-title-md font-title-md font-bold text-primary dark:text-inverse-primary flex items-center gap-space-xs tracking-tight" href="#">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="explore" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span>TripMate</span>
+</a>
+<!-- Search Bar (on_left) -->
+<div class="relative hidden lg:block w-72">
+<span class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-secondary">
+<span class="material-symbols-outlined text-lg" data-icon="search">search</span>
+</span>
+<input class="w-full bg-surface-container-low border border-outline-variant/50 rounded-full pl-9 pr-4 py-1.5 text-body-sm font-body-sm text-on-surface placeholder:text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-150" placeholder="Search student trips, hubs..." type="text"/>
+</div>
+</div>
+<!-- Navigation Links (Active tab logic: 'Explore Trips') -->
+<nav class="hidden md:flex items-center gap-space-lg">
+<a class="text-label-md font-label-md text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary dark:border-inverse-primary pb-1" href="#">Explore Trips</a>
+<a class="text-label-md font-label-md text-secondary dark:text-secondary-fixed-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">How It Works</a>
+<a class="text-label-md font-label-md text-secondary dark:text-secondary-fixed-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">About</a>
+</nav>
+<!-- Trailing Action Cluster -->
+<div class="flex items-center gap-space-md">
+<!-- Notification Action -->
+<button aria-label="Notifications" class="relative p-2 rounded-full text-secondary hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined text-xl" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full ring-2 ring-surface-container-lowest"></span>
+</button>
+<a class="hidden sm:inline-flex text-label-md font-label-md text-secondary hover:text-primary transition-colors duration-150 px-2" href="#">Log In</a>
+<!-- Trailing Primary Action -->
+<a class="inline-flex items-center gap-1.5 bg-primary-container hover:bg-primary text-on-primary-container px-4 py-2 rounded-full text-label-md font-label-md font-semibold shadow-sm hover:shadow transition-all duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span>Plan a Trip</span>
+</a>
+<!-- Student Profile Avatar -->
+<div class="relative pl-1">
+<img alt="Exchange student verified profile avatar" class="w-9 h-9 rounded-full object-cover ring-2 ring-primary/30" data-alt="Close-up portrait of a cheerful young international university student wearing glasses with a collegiate badge on her denim jacket, set in daylight with soft neutral background tones, modern clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3wkkQGpS_0KHw41AcGlJoLEgklhTpjhT0YdV7Z79d9ejGRDTyy-vJe9Oq2MaTXWHic-NTIh9uxocB6R76vNGTQUdcKOs8nKaFKDTZXuw1lsKYHrcsAK-9MJvzKa2Tr51T5R8DvgZ4S91_mehVMxn5nlL_pSLBLS3-G4LkHeNiftmNpmyiuKPOLvQEBCH7y-f5_yq-69z9_StQPubGK9JKMuL5rAkWrgawZXndogI5B1zu5lcaxrCmMg"/>
+<span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-[#3BAF86] border-2 border-surface-container-lowest rounded-full" title="Verified Student"></span>
+</div>
+</div>
+</div>
+</header>
+<!-- ==================== MAIN CONTENT WRAPPER ==================== -->
+<main class="flex-grow pt-24 pb-16">
+<div class="max-w-7xl mx-auto px-margin">
+<!-- Breadcrumb Navigation -->
+<nav class="flex items-center gap-2 text-body-sm font-body-sm text-secondary mb-5">
+<a class="hover:text-primary transition-colors duration-150" href="#">Explore Trips</a>
+<span class="material-symbols-outlined text-sm text-outline-variant" data-icon="chevron_right">chevron_right</span>
+<a class="hover:text-primary transition-colors duration-150" href="#">Amsterdam, Netherlands</a>
+<span class="material-symbols-outlined text-sm text-outline-variant" data-icon="chevron_right">chevron_right</span>
+<span class="text-on-surface font-medium truncate">Amsterdam Weekend Escape</span>
+</nav>
+<!-- ==================== TOP BANNER & PHOTO GALLERY ==================== -->
+<section class="mb-8">
+<div class="grid grid-cols-12 gap-3.5 h-[380px] rounded-3xl overflow-hidden card-shadow-resting bg-surface-container-lowest border border-outline-variant/40 p-2">
+<!-- Hero Main Picture (Left 7 cols) -->
+<div class="col-span-12 md:col-span-7 h-full rounded-2xl overflow-hidden relative group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A picturesque view of classic Dutch brick canal townhouses in Amsterdam bathed in warm golden autumn afternoon sunlight, vintage bicycles neatly parked on a curved iron canal bridge, soft rippling reflections in calm canal water, vibrant clean aesthetic matching modern European minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNyE2Jk4Y3j-wQ4IYoAV0YiO-112FW9iZp_0JhYW1gAw1OG2ShPNI3PjOqLT0PAr513lqCX-V1YTfoiklqEYQFW-ZNT8meCXFA4NSRCXpNlApPl4Q9jMdgx8-SLj06sRpLiMlkbYdHnUQ4pKmfwtCcL5Whg6GWu7x6DzClwh4BtzokVDYKwqiGFfbU_WwwS2HNXZ-Ntm4yszLTHOD4SJKwj-RfFqr0opZeYvalEdNrUGICAJmO02n_7g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-sm font-label-sm bg-black/40 backdrop-blur-md text-white border border-white/20">
+<span class="material-symbols-outlined text-xs" data-icon="photo_camera">photo_camera</span>
+<span>Jordaan Canal District</span>
+</span>
+</div>
+</div>
+<!-- Secondary Grid (Right 5 cols) -->
+<div class="hidden md:grid col-span-5 grid-rows-2 gap-3.5 h-full">
+<div class="rounded-2xl overflow-hidden relative group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Sunlit open museum square in Amsterdam with young international university students resting on green lawn in front of historic brick museum architecture under crisp European blue autumn skies, vibrant peaceful social mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE-hWWjTPBn9UL4GpioUuZe15x35h_M26MxqeOh6id-DqSvCRAhxpuRkL1B0lgM1PFHZJCdr0MuYoNTnhm5WGe86BRzZcPXpjw64RZl44zrZ97-6O2UW_ikW6WZ5xtG3eeZ-_71o8bAu4OVV_cRvXu8CWva8UH_faqH8amlGBCkhOEZoS5UG2rCbWmymiF4g0j-rWCXDpqeT9jAX_d4Eiw32NKkGn7hewzWZY41RFWNCKbwCxPEjfucg"/>
+<div class="absolute bottom-3 right-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-black/40 backdrop-blur-md text-white border border-white/20">
+<span>Museumplein</span>
+</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3.5">
+<div class="rounded-2xl overflow-hidden relative group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Close up of fresh warm handmade Dutch stroopwafel pastry dripping sweet amber caramel syrup held over a bustling historic Amsterdam street market, warm natural ambient morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz7AuO7gwczZ1jGKOV-XawseLB_XoD_dm849bsm83CtuOzJzDbNq-zDW8Y2jdL-uYwTEZ04s4m3FaAniSZD-ZiuLhOtqVfwTtB0RwgbDJ0QrKC3p1A08wNKcMjEH2RvHXtRh-d19tnojvv0N47R1OPijnTHBOQ76rJ2UzTZdztapnKk3dM6azTBRuASj4bXu8CxVqyhSxZgsgh6Ane2_e-gC-jJGeWqLw3OVxex62BVGT5NFgCooDWqA"/>
+</div>
+<div class="rounded-2xl overflow-hidden relative group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Charming twilight scene in Amsterdam showing traditional arched stone bridge spanning a canal with glowing warm circular lantern lights reflecting upon gentle ripples, warm nostalgic collegiate travel mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzgW5Qp2smBibwauHEH1MWWyKZ17tmLrrWqps7DjSwBjKh1Jh1JfqhzvfxtrQPhDiWNMk2isDkil9d-GoPknJP6n16FlswnKCPuXQU7jweK-FEhkFpSRfgUSVSEsXsiyk_bvZgskqGwA6fhLsH6EOUuOPxAprw7B35niyoqlLGehd4AcWokVvAdHDOxRLhNxjaJHuwR2b1sZHA0HgmNaBGcOIXRR-N55eLQJhXbzkNj1K7GrXBGUqKVg"/>
+<div class="absolute inset-0 bg-black/35 flex items-center justify-center text-white backdrop-blur-[2px] hover:bg-black/45 transition-colors cursor-pointer">
+<div class="text-center">
+<span class="material-symbols-outlined text-2xl block mb-0.5" data-icon="grid_view">grid_view</span>
+<span class="text-label-sm font-label-sm font-semibold">View 8 photos</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== TRIP HEADER SUMMARY ==================== -->
+<section class="mb-8">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-outline-variant/30">
+<div>
+<!-- Status & Characteristic Badges -->
+<div class="flex flex-wrap items-center gap-2 mb-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-sm font-label-sm font-semibold bg-[#EAF8F1] text-[#24825F] border border-[#C5EBDA]">
+<span class="w-2 h-2 rounded-full bg-[#3BAF86] animate-pulse"></span>
+<span>Open for Applicants</span>
+</span>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-sm font-label-sm font-semibold bg-surface-container-low text-primary border border-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="payments">payments</span>
+<span>Low Budget (~€80-€100)</span>
+</span>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-sm font-label-sm font-semibold bg-[#FFF1EE] text-[#D4573B] border border-[#FFD9D1]">
+<span class="material-symbols-outlined text-xs" data-icon="group">group</span>
+<span>Everyone Welcome</span>
+</span>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-sm font-label-sm font-semibold bg-secondary-container/60 text-secondary border border-outline-variant/40">
+<span class="material-symbols-outlined text-xs" data-icon="school">school</span>
+<span>Erasmus Cohort '26</span>
+</span>
+</div>
+<!-- Main Title -->
+<h1 class="text-headline-lg font-headline-lg text-on-surface tracking-tight mb-2">Amsterdam Weekend Escape</h1>
+<!-- Location & Origin -->
+<div class="flex flex-wrap items-center gap-y-1 gap-x-4 text-body-md font-body-md text-secondary">
+<span class="inline-flex items-center gap-1.5 text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-base" data-icon="location_on">location_on</span>
+<span>Amsterdam, Netherlands</span>
+</span>
+<span class="text-outline-variant hidden sm:inline">•</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-outline text-base" data-icon="flight_takeoff">flight_takeoff</span>
+<span>Departing from Poznań, Poland</span>
+</span>
+</div>
+</div>
+<!-- Quick Travel Dates Box -->
+<div class="flex items-center gap-3 bg-surface-container-lowest p-3.5 rounded-2xl border border-outline-variant/50 card-shadow-resting lg:self-center">
+<div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl" data-icon="calendar_month">calendar_month</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">November 2026 — Flexible dates (Fri–Mon weekend)</p>
+<p class="text-body-sm font-body-sm text-secondary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-xs text-outline" data-icon="timelapse">timelapse</span>
+<span>Duration: 3–4 days</span>
+</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== TWO-COLUMN DESKTOP LAYOUT ==================== -->
+<div class="grid grid-cols-12 gap-8 items-start">
+<!-- ==================== LEFT COLUMN: DETAILED BRIEFING (~65% width = 8 cols) ==================== -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<!-- Trip Story & Description Card -->
+<div class="bg-surface-container-lowest rounded-3xl p-7 border border-outline-variant/40 card-shadow-resting">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="chat_bubble_outline">chat_bubble_outline</span>
+<h2 class="text-title-md font-title-md text-on-surface">Trip Story &amp; Vibe</h2>
+</div>
+<p class="text-body-md font-body-md text-on-surface/90 leading-relaxed mb-6 whitespace-pre-line">
+Hey fellow exchange students! I'm an Erasmus student at Adam Mickiewicz University in Poznań and would love to visit Amsterdam in November.
+
+I'm flexible with dates and looking for 2-3 friendly people who enjoy budget travel, walking around the canals, trying stroopwafels, and exploring vintage markets and museums. We can catch the direct FlixBus or early PKP train together!
+            </p>
+<div class="border-t border-outline-variant/30 pt-5">
+<h3 class="text-label-md font-label-md text-secondary uppercase tracking-wider text-xs mb-3">Travel Style &amp; Interests</h3>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-body-sm font-body-sm bg-surface-container-low text-primary border border-surface-variant font-medium hover:bg-surface-container transition-colors">
+<span>🎒</span> Budget Traveler
+                </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-body-sm font-body-sm bg-surface-container-low text-primary border border-surface-variant font-medium hover:bg-surface-container transition-colors">
+<span>🏛️</span> Culture &amp; Museums
+                </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-body-sm font-body-sm bg-surface-container-low text-primary border border-surface-variant font-medium hover:bg-surface-container transition-colors">
+<span>🚲</span> Bike &amp; Walk
+                </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-body-sm font-body-sm bg-surface-container-low text-primary border border-surface-variant font-medium hover:bg-surface-container transition-colors">
+<span>☕</span> Café Explorer
+                </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-body-sm font-body-sm bg-surface-container-low text-primary border border-surface-variant font-medium hover:bg-surface-container transition-colors">
+<span>📸</span> Photography Enthusiast
+                </span>
+</div>
+</div>
+</div>
+<!-- Planned Highlights / Draft Ideas -->
+<div class="bg-surface-container-lowest rounded-3xl p-7 border border-outline-variant/40 card-shadow-resting">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="lightbulb">lightbulb</span>
+<h2 class="text-title-md font-title-md text-on-surface">Planned Highlights / Draft Ideas</h2>
+</div>
+<span class="text-label-sm font-label-sm text-secondary bg-surface-container px-2.5 py-1 rounded-full">Collaborative list</span>
+</div>
+<p class="text-body-sm font-body-sm text-secondary mb-5">
+              Not a rigid itinerary! These are relaxed ideas we can adapt together based on what everyone feels like doing.
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+<div class="flex items-start gap-3 p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant/30 hover:border-primary/40 transition-colors">
+<div class="w-6 h-6 rounded-full bg-[#EAF8F1] text-[#24825F] flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-sm font-bold" data-icon="check">check</span>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface">Stroll Jordaan district &amp; canal rings</h4>
+<p class="text-body-sm font-body-sm text-secondary mt-0.5">Hidden courtyards, second-hand shops, and quiet bridges.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant/30 hover:border-primary/40 transition-colors">
+<div class="w-6 h-6 rounded-full bg-[#EAF8F1] text-[#24825F] flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-sm font-bold" data-icon="check">check</span>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface">Rijksmuseum &amp; Museumplein</h4>
+<p class="text-body-sm font-body-sm text-secondary mt-0.5">Golden hour photography spot and open park benches.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant/30 hover:border-primary/40 transition-colors">
+<div class="w-6 h-6 rounded-full bg-[#EAF8F1] text-[#24825F] flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-sm font-bold" data-icon="check">check</span>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface">Local food hall &amp; budget street bites</h4>
+<p class="text-body-sm font-body-sm text-secondary mt-0.5">Fresh stroopwafels, fries with mayo, and Albert Cuyp Market.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant/30 hover:border-primary/40 transition-colors">
+<div class="w-6 h-6 rounded-full bg-[#EAF8F1] text-[#24825F] flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-sm font-bold" data-icon="check">check</span>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface">Evening canal bridge lights</h4>
+<p class="text-body-sm font-body-sm text-secondary mt-0.5">Illuminated arches near Magere Brug with hot drinks.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Trip Logistics & Practicalities -->
+<div class="bg-surface-container-lowest rounded-3xl p-7 border border-outline-variant/40 card-shadow-resting">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="alt_route">alt_route</span>
+<h2 class="text-title-md font-title-md text-on-surface">Trip Logistics Overview</h2>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-3.5 p-4 rounded-2xl bg-surface-bright border border-outline-variant/30">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="directions_bus">directions_bus</span>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface">Transport Plan</h4>
+<p class="text-body-sm font-body-sm text-secondary mt-0.5">
+                    FlixBus overnight or morning train from Poznań (~€25 each way). Flexible on exact timing based on ticket sales and student discounts.
+                  </p>
+</div>
+</div>
+<div class="flex items-start gap-3.5 p-4 rounded-2xl bg-surface-bright border border-outline-variant/30">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="hotel">hotel</span>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface">Accommodation Idea</h4>
+<p class="text-body-sm font-body-sm text-secondary mt-0.5">
+                    Shared 4-bed dorm in a reputable student hostel (like ClinkNOORD or Generator) or an affordable private room near Sloterdijk Station.
+                  </p>
+</div>
+</div>
+<div class="flex items-start gap-3.5 p-4 rounded-2xl bg-surface-bright border border-outline-variant/30">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="savings">savings</span>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface">Estimated Total Budget</h4>
+<p class="text-body-sm font-body-sm text-secondary mt-0.5">
+                    ~€90–€110 per person for transit + 2 nights lodging. Groceries/meals shared to minimize costs.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Current Adventure Companions List -->
+<div class="bg-surface-container-lowest rounded-3xl p-7 border border-outline-variant/40 card-shadow-resting">
+<h3 class="text-title-md font-title-md text-on-surface mb-4">Confirmed Travelers &amp; Open Slots</h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<!-- Host -->
+<div class="p-4 rounded-2xl bg-surface-container-low border border-primary/20 flex flex-col items-center text-center">
+<div class="relative mb-2">
+<img alt="Sophie Martin" class="w-14 h-14 rounded-full object-cover ring-2 ring-primary" data-alt="Young French female student with warm brown hair and vintage camera strap, smiling outdoors in autumn sunlight, high quality warm collegiate portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCACosYvuYN3yAvtKhGLJd_24bdIj59RE4ODc2rqHlEAedXIRg4aglDSHfBtRACsJMgjLNjPEavb73XLf5gjyWz3uhAc7vgxcOzg28kPMBDuvqYbthYe0SuD2vA7ib2gBKP6fSgtkV0vU5xF5ZMSLyXTmzS1YP8CFdDPnbAGo7GZfHCzaxTQlsM_tVb7TMMEk_Qazd2vRr2n80HFVMScsn06F5JoB8QHT4XWk4QjYkPrNcQxLqvkOuwqA"/>
+<span class="absolute bottom-0 right-0 bg-primary text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">Host</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface">Sophie M. (21)</p>
+<p class="text-body-sm font-body-sm text-secondary text-xs">AMU Poznań / Lyon</p>
+<span class="mt-2 text-[11px] text-[#24825F] bg-[#EAF8F1] px-2 py-0.5 rounded-full font-medium">Trip Organizer</span>
+</div>
+<!-- Confirmed Buddy -->
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40 flex flex-col items-center text-center">
+<div class="relative mb-2">
+<img alt="Marco Rossi" class="w-14 h-14 rounded-full object-cover ring-2 ring-[#3BAF86]" data-alt="Handsome Italian male university exchange student smiling outdoors against European city street backdrop in natural daylight, sharp friendly travel portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKBu6oUTc2XnNCCaEksU8WGFHVm8GJj_C2nTl9G1QDnZXyIXMlQ4eSJ8igVCGCzlw9JwZiFftaAOcIVHxOa89AfmY9wTXR8v3CcWP1FXE_PXyxepLB0RgxMb9M3MFUm9MqtIcSZvXsB_O1efSyvki_Ktg4NCCQPBFSQ7dvrdna_R1Z1GeU1kTiGnMoyHo0IZMTiItUCPq0I1eU2DJ9nOq48F32PE-qVHAwZB8WceFpuPgH3Wirh0xlLw"/>
+<span class="absolute bottom-0 right-0 bg-[#3BAF86] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">Confirmed</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface">Marco R. (22)</p>
+<p class="text-body-sm font-body-sm text-secondary text-xs">Uni Bologna / Poznań</p>
+<span class="mt-2 text-[11px] text-secondary bg-surface-container px-2 py-0.5 rounded-full">Joined 2d ago</span>
+</div>
+<!-- Open Slot Placeholder -->
+<div class="p-4 rounded-2xl border-2 border-dashed border-outline-variant/60 flex flex-col items-center justify-center text-center text-secondary hover:border-primary/50 transition-colors">
+<div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center text-outline mb-2">
+<span class="material-symbols-outlined text-2xl" data-icon="person_add">person_add</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface">This Could Be You</p>
+<p class="text-body-sm font-body-sm text-secondary text-xs">2 slots remaining</p>
+<button class="mt-2 text-xs font-semibold text-primary hover:underline" onclick="document.getElementById('application-drawer').classList.remove('hidden')">Apply to Join</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ==================== RIGHT COLUMN: STICKY HOST & ACTION CARD (~35% width = 4 cols) ==================== -->
+<aside class="col-span-12 lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+<!-- ORGANIZER / HOST PROFILE CARD -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 border border-outline-variant/40 card-shadow-resting">
+<div class="flex items-start justify-between mb-4">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-secondary">Trip Organizer</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#24825F] bg-[#EAF8F1] px-2 py-0.5 rounded-full border border-[#C5EBDA]">
+<span class="material-symbols-outlined text-xs" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Verified Host</span>
+</span>
+</div>
+<!-- Host Core Info -->
+<div class="flex items-center gap-3.5 mb-4">
+<div class="relative">
+<img alt="Sophie Martin avatar" class="w-16 h-16 rounded-full object-cover ring-2 ring-primary/40" data-alt="Close up portrait of Sophie Martin, a stylish 21 year old French student with an engaging smile, soft ambient daylight, clean student aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEP1J3zh_V6VDodi1HD1aw8RefyF3MbhUsS9hVPF5iOCXhc-5j27BJYsWzEVKCYGhS55_LKmgn7LrLV3kBk-I3k4Kw5CX9Mq8YNjB5zYcyfWmQK-ZvBxGsi6pT1EgsqaKNqyJtXdOQJyXApbJWMuce6Qz1r7Ns-lfdYQErCoDVepAAd-E8FE1uKFVsU5NYqjdpyhoBshF7gMQWfnaIOcwDT4GQyva0vzmb22mSfoplq5uGqRnR9tATNA"/>
+<span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-[#3BAF86] text-white rounded-full flex items-center justify-center ring-2 ring-surface-container-lowest" title="Identity Verified">
+<span class="material-symbols-outlined text-[10px]" data-icon="check">check</span>
+</span>
+</div>
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">Sophie Martin <span class="text-secondary font-normal">(21)</span></h3>
+<p class="text-body-sm font-body-sm text-secondary">Erasmus at AMU Poznań</p>
+<p class="text-label-sm font-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="home_pin">home_pin</span>
+<span>Home: Lyon, France</span>
+</p>
+</div>
+</div>
+<!-- Host Bio -->
+<p class="text-body-sm font-body-sm text-on-surface/80 bg-surface-container-low p-3.5 rounded-2xl italic border border-outline-variant/20 mb-5">
+              "Lover of film cameras, indie bookstores, and spontaneous weekend trains."
+            </p>
+<!-- Student Trust Badges -->
+<div class="space-y-2 mb-5">
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-secondary">
+<span class="material-symbols-outlined text-primary text-base" data-icon="mark_email_read">mark_email_read</span>
+<span>Verified University Email (amu.edu.pl)</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-secondary">
+<span class="material-symbols-outlined text-[#3BAF86] text-base" data-icon="badge">badge</span>
+<span>Government ID Verified</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-secondary">
+<span class="material-symbols-outlined text-outline text-base" data-icon="calendar_today">calendar_today</span>
+<span>Joined TripMate Sept 2026</span>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-full border border-outline-variant text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-all duration-150">
+              View Host Profile &amp; Reviews
+            </button>
+</div>
+<!-- APPLICATION STATUS & CTA CARD -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 border-2 border-primary/20 card-shadow-hover relative overflow-hidden">
+<!-- Subtle accent top strip -->
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary to-primary-container"></div>
+<div class="flex items-center justify-between mb-3 mt-1">
+<span class="text-label-md font-label-md text-on-surface">Application Status</span>
+<span class="text-label-sm font-label-sm font-bold text-primary">2 of 3 spots open</span>
+</div>
+<!-- Capacity Progress Bar -->
+<div class="w-full bg-surface-container h-2.5 rounded-full overflow-hidden mb-3">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 33.3%;"></div>
+</div>
+<!-- Buddies mini facepile -->
+<div class="flex items-center gap-2 mb-5 text-body-sm font-body-sm text-secondary">
+<div class="flex -space-x-2">
+<img alt="Sophie" class="w-7 h-7 rounded-full object-cover ring-2 ring-surface-container-lowest" data-alt="Portrait of Sophie M, student trip organizer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk6A0XXrhv6lIqc69E049UM1rMQVfpxriWyumkIXBs1jsW_c2DriFogmb4QV7MdHyE99Bx9pwnumveeXIGmLS2SKQlb19KSJQa-bHv4lvnJXuRxlhVQXi03R3yiehWbkqCYdExywpWps8rIMVPDVE39bE5wWgwTDojFoSilz2-A9yh2wX1suX-mKI0PDQcG0C-0h-7-JCME8n8LPNL-6PoHW7p7g3Hm_phQI58iweUqv0sbhSwPTzZVw"/>
+<img alt="Marco" class="w-7 h-7 rounded-full object-cover ring-2 ring-surface-container-lowest" data-alt="Portrait of Marco Rossi from Italy, confirmed student travel buddy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRmExtLTES0ci7llGjRnk0qBYjuX4TL-g9dGFkNoZzVWTme-SGbjTIqNoZqaTgIoggb5VlhFOngG6sprAmVJyJvaifQjyhcUv5T4deWCM4iAGKbzivdbwPfX1IusmymVBqtS75Zf4Ea_v29vxHbE_7yK657SsSjk-qNh7lZKLowJPfgSNnsdQa0f9UQDoP55-DSB8MUUBl-7TJI78tWofKCR6bGl2RQj_iAO4iKEWX-x_nQ_SgilH5LA"/>
+</div>
+<span class="text-xs">Sophie &amp; Marco confirmed</span>
+</div>
+<!-- Big Primary CTA -->
+<button class="w-full py-3.5 px-6 rounded-full bg-[#3979E8] hover:bg-primary text-white text-title-sm font-title-sm shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2" id="open-apply-btn" onclick="document.getElementById('application-drawer').classList.remove('hidden')">
+<span class="material-symbols-outlined text-xl" data-icon="send">send</span>
+<span>Request to Join Adventure</span>
+</button>
+<!-- Save for later -->
+<button class="w-full mt-2.5 py-2 text-label-md font-label-md text-secondary hover:text-on-surface flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="favorite_border">favorite_border</span>
+<span>Save to Wishlist</span>
+</button>
+<!-- Privacy Reassurance Callout -->
+<div class="mt-5 p-3 rounded-2xl bg-surface-container-low border border-outline-variant/30 flex items-start gap-2.5">
+<span class="text-base leading-none mt-0.5">🔒</span>
+<p class="text-[12px] text-secondary leading-snug">
+<span class="font-semibold text-on-surface">Private &amp; Secure:</span> Your contact info (WhatsApp/Instagram) is never shared publicly. Contact details are only exchanged once both you and Sophie mutually accept.
+              </p>
+</div>
+</div>
+<!-- Safety & Community Tip Box -->
+<div class="p-4 rounded-2xl bg-surface-container/60 border border-outline-variant/30 text-body-sm font-body-sm text-secondary flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5" data-icon="verified_user">verified_user</span>
+<div>
+<span class="font-semibold text-on-surface">TripMate Student Guarantee</span>
+<p class="text-xs mt-0.5">Every member has an active verified university affiliation. Have questions? Chat directly through the app before committing.</p>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<!-- ==================== OVERLAY: APPLY TO JOIN TRIP MODAL ==================== -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/40 backdrop-blur-sm transition-all duration-200 hidden" id="application-drawer">
+<div class="bg-surface-container-lowest w-full max-w-xl rounded-3xl p-6 sm:p-8 card-shadow-hover border border-outline-variant/50 max-h-[921px] overflow-y-auto relative animate-in fade-in zoom-in-95 duration-150">
+<!-- Close Button -->
+<button aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-full text-secondary hover:text-on-surface hover:bg-surface-container transition-colors" onclick="document.getElementById('application-drawer').classList.add('hidden')">
+<span class="material-symbols-outlined text-xl" data-icon="close">close</span>
+</button>
+<!-- Modal Header -->
+<div class="flex items-center gap-3 mb-6">
+<div class="w-11 h-11 rounded-2xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl" data-icon="flight_takeoff">flight_takeoff</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Join This Adventure</h3>
+<p class="text-body-sm font-body-sm text-secondary">Amsterdam Weekend Escape with Sophie M.</p>
+</div>
+</div>
+<!-- Quick Traveler Profile Snippet -->
+<div class="p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant/30 flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<img alt="Your profile avatar" class="w-11 h-11 rounded-full object-cover ring-2 ring-primary/40" data-alt="Applicant profile avatar of an exchange student girl with headphones and a cheerful expression, warm sunlight portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa7j1LSLO9uhDJdiSJILGGk-yVZfw7ueiGRPK-Tlp3j9G7hyg2eWGt7Hm3zterm3B75Q_wL-jxA4ADyJfY7nKoctEeMNZruEkfB-WqA5pNGbTtmqtUTLIEeoMWex6wUF8LJyM7vsmslYD1syxNUPkzrmBCXna9kqyViry6bxm-gzrICmxWRRO6UQ97yS4hE2e9ufaT95WMRs-6IQWQYoCjJPJ8AJ2uWphjGB08zAeKrJY8ybaP_XAEUg"/>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-label-md font-label-md text-on-surface">Elena Rostova</span>
+<span class="text-[10px] bg-[#EAF8F1] text-[#24825F] px-1.5 py-0.5 rounded font-semibold">You</span>
+</div>
+<p class="text-xs text-secondary">Poznań University of Economics &amp; Business</p>
+</div>
+</div>
+<div class="hidden sm:block text-right">
+<span class="text-[11px] font-medium text-primary bg-surface-container px-2 py-1 rounded-full">Budget • Photography</span>
+</div>
+</div>
+<!-- Application Form -->
+<form class="space-y-4" onsubmit="event.preventDefault(); alert('Application sent to Sophie! She will review your request shortly.'); document.getElementById('application-drawer').classList.add('hidden');">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5">Introduce yourself</label>
+<textarea class="w-full bg-surface-container-lowest border 1.5px border-outline-variant rounded-xl p-3.5 text-body-md font-body-md text-on-surface placeholder:text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" rows="3">Hey Sophie! I'm also studying in Poznań and I've been wanting to visit Amsterdam in November. I love exploring vintage photo shops and trying local street food. The FlixBus plan works great for me!</textarea>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5">Why would you like to join this specific trip?</label>
+<textarea class="w-full bg-surface-container-lowest border 1.5px border-outline-variant rounded-xl p-3.5 text-body-md font-body-md text-on-surface placeholder:text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Share what excites you about this trip, travel rhythm, or dates flexibility..." rows="2"></textarea>
+</div>
+<div class="p-3 rounded-xl bg-[#EFF4FF] border border-surface-variant flex items-center gap-2 text-xs text-primary font-medium">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span>Sophie typically responds to student requests within 4 hours.</span>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant/30">
+<button class="px-5 py-2.5 rounded-full border border-outline-variant text-label-md font-label-md text-secondary hover:text-on-surface hover:bg-surface-container-low transition-colors" onclick="document.getElementById('application-drawer').classList.add('hidden')" type="button">
+            Cancel
+          </button>
+<button class="px-6 py-2.5 rounded-full bg-[#3979E8] hover:bg-primary text-white text-label-md font-label-md font-semibold shadow-sm hover:shadow transition-all duration-150 active:scale-[0.98] flex items-center gap-1.5" type="submit">
+<span class="material-symbols-outlined text-sm" data-icon="send">send</span>
+<span>Send Request</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- ==================== FOOTER ==================== -->
+<footer class="w-full py-space-xl px-margin max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-space-lg border-t border-outline-variant/40 dark:border-outline/20 bg-surface-container-lowest dark:bg-inverse-surface mt-12">
+<!-- Brand & Copyright -->
+<div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+<div class="text-title-sm font-title-sm font-bold text-primary dark:text-inverse-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="explore" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span>TripMate</span>
+</div>
+<p class="text-body-sm font-body-sm text-secondary dark:text-secondary-fixed-dim">
+        © 2024 TripMate. Connecting Erasmus and exchange students across Europe.
+      </p>
+</div>
+<!-- Footer Links -->
+<div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-label-sm font-label-sm">
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#">Community Guidelines</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#">Safety &amp; Verification</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#">Popular Student Hubs</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#">Terms of Service</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#">Privacy Policy</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#">Language &amp; Currency</a>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TripMate - Create a New Trip</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Plus Jakarta Sans Font -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#fffbff",
+            "tertiary-fixed": "#ffdad3",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#3f4851",
+            "inverse-primary": "#aec6ff",
+            "on-primary-fixed": "#001a43",
+            "surface-container-highest": "#d4e3fd",
+            "on-background": "#0d1c2f",
+            "on-surface": "#0d1c2f",
+            "surface-bright": "#f8f9ff",
+            "on-primary-container": "#fefcff",
+            "surface-tint": "#0059c5",
+            "primary-fixed": "#d8e2ff",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#5c656f",
+            "surface-container": "#e6eeff",
+            "tertiary": "#9c3e2a",
+            "primary-container": "#2e70df",
+            "background": "#f8f9ff",
+            "inverse-on-surface": "#eaf1ff",
+            "primary-fixed-dim": "#aec6ff",
+            "primary": "#0057c1",
+            "surface-variant": "#d4e3fd",
+            "surface-dim": "#ccdbf4",
+            "tertiary-fixed-dim": "#ffb4a4",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#7f2a17",
+            "inverse-surface": "#223145",
+            "on-secondary-fixed": "#141c25",
+            "secondary-fixed-dim": "#bec7d3",
+            "secondary": "#565f69",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#3d0600",
+            "surface-container-low": "#eff4ff",
+            "tertiary-container": "#bb5640",
+            "surface": "#f8f9ff",
+            "surface-container-high": "#dce9ff",
+            "secondary-container": "#dae3ef",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#004397",
+            "outline-variant": "#c2c6d5",
+            "on-surface-variant": "#424753",
+            "outline": "#727785",
+            "secondary-fixed": "#dae3ef"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "margin-mobile": "1.25rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "margin": "2rem",
+            "gutter-mobile": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "title-sm": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "title-md": ["1.125rem", { "lineHeight": "1.5rem", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "headline-lg-mobile": ["1.625rem", { "lineHeight": "2.125rem", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }],
+            "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "title-sm": ["1rem", { "lineHeight": "1.375rem", "fontWeight": "600" }],
+            "display-lg-mobile": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-md": ["0.875rem", { "lineHeight": "1.125rem", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .custom-shadow-resting {
+      box-shadow: 0 4px 20px -2px rgba(25, 40, 59, 0.04), 0 2px 6px -1px rgba(25, 40, 59, 0.02);
+    }
+    .custom-shadow-selected {
+      box-shadow: 0 12px 32px -4px rgba(0, 87, 193, 0.08), 0 4px 12px -2px rgba(25, 40, 59, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col font-body-md">
+<!-- Top Navigation Bar (Shared Component Anchor) -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm transition-all duration-200">
+<div class="max-w-7xl mx-auto px-margin h-18 py-space-sm flex items-center justify-between">
+<!-- Left: Logo & Search -->
+<div class="flex items-center gap-space-lg">
+<a class="text-title-md font-title-md font-bold text-primary flex items-center gap-space-xs tracking-tight" href="#">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span>TripMate</span>
+</a>
+<!-- Search Bar on Left -->
+<div class="hidden lg:flex items-center relative">
+<span class="material-symbols-outlined text-secondary absolute left-3 pointer-events-none text-xl">search</span>
+<input class="pl-10 pr-4 py-1.5 w-64 rounded-full border border-outline-variant/60 bg-surface-container-low text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary placeholder:text-secondary" placeholder="Search trips, cities, or campuses..." type="text"/>
+</div>
+</div>
+<!-- Center Links -->
+<nav class="hidden md:flex items-center gap-space-lg">
+<a class="text-secondary hover:text-on-surface transition-colors duration-150 text-label-md font-label-md" href="#">
+          Explore Trips
+        </a>
+<a class="text-primary font-semibold border-b-2 border-primary pb-1 text-label-md font-label-md flex items-center gap-1" href="#">
+<span>Plan a Trip</span>
+</a>
+<a class="text-secondary hover:text-on-surface transition-colors duration-150 text-label-md font-label-md" href="#">
+          How It Works
+        </a>
+<a class="text-secondary hover:text-on-surface transition-colors duration-150 text-label-md font-label-md" href="#">
+          About
+        </a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-space-md">
+<!-- Notification button -->
+<button aria-label="Notifications" class="relative p-2 rounded-full text-secondary hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full ring-2 ring-surface-container-lowest"></span>
+</button>
+<!-- CTA Plan a Trip (Active Flow) -->
+<a class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary text-label-md font-label-md shadow-sm hover:opacity-95 active:scale-[0.98] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+<span>Plan a Trip</span>
+</a>
+<!-- Verified Profile Avatar with Erasmus school badge -->
+<div class="flex items-center gap-2 pl-1 border-l border-outline-variant/40">
+<div class="relative cursor-pointer group">
+<img alt="Exchange student verified profile avatar" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/30" data-alt="A warm and friendly exchange student smiling on a European university campus courtyard with historic stone buildings in the background. The scene is bathed in soft daylight, clean European morning aesthetic with vibrant blue and warm coral tones. Styled with contemporary minimalist depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBph-QeOTHe-wWWjyCS4crlrfxduchq6XYwYILJk4L21UXrUPXL1d5idOc62uAjyJjGHHzJel2Xbpo3yFVyIvR5AU6TbM0HJA-i8iIgiIvy5H5SmWPFD00QoMUWPqo48GkMuiao2OBPGdaRML15e3rKbG-dG-O2dVid0bGErcB4VxKQh151zQDHWF5E_iWiP4Bwnk5ovKFLaDkSVIfwPqC6cfWU6CQ9gX4Db333n9zYWIX-h61Fnz7p5g"/>
+<span class="absolute -bottom-1 -right-1 bg-surface-container-lowest rounded-full p-0.5 shadow-sm">
+<span class="material-symbols-outlined text-primary text-sm block" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas (Desktop, 1200px container max-w-5xl) -->
+<main class="flex-grow pt-28 pb-space-xl px-margin">
+<div class="max-w-5xl mx-auto">
+<!-- Back Navigation & Breadcrumb -->
+<div class="mb-space-md flex items-center gap-2 text-secondary text-label-sm font-label-sm">
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-base">arrow_back</span>
+<span>Back to My Trips</span>
+</a>
+<span>•</span>
+<span class="text-on-surface">Step 1 of 1: Trip Setup</span>
+</div>
+<!-- Page Header -->
+<div class="mb-space-lg">
+<h1 class="text-headline-lg font-headline-lg text-on-surface tracking-tight">Create a New Trip</h1>
+<p class="text-body-lg font-body-lg text-secondary mt-1">Start organizing your next adventure in about a minute.</p>
+</div>
+<!-- Trip Mode Selection Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-space-md mb-space-xl">
+<!-- Card 1 (Selected: Find Travel Buddies) -->
+<div class="relative bg-surface-container-lowest rounded-2xl p-space-lg border-2 border-primary custom-shadow-selected transition-all cursor-pointer">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary mb-space-md">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-primary font-semibold">
+                Public Trip
+              </span>
+<!-- Radio Checked -->
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-base">check</span>
+</span>
+</div>
+</div>
+<h2 class="text-title-md font-title-md text-on-surface">Find Travel Buddies</h2>
+<p class="text-body-md font-body-md text-secondary mt-1 mb-space-sm">
+            Share your travel idea with fellow Erasmus students and connect with compatible companions.
+          </p>
+<div class="mt-4 pt-3 border-t border-outline-variant/30 flex items-center gap-2 text-primary text-label-sm font-label-sm font-medium">
+<span class="material-symbols-outlined text-sm">public</span>
+<span>Visible to verified exchange community</span>
+</div>
+</div>
+<!-- Card 2 (Unselected: Plan a Personal Trip) -->
+<div class="relative bg-surface-container-lowest rounded-2xl p-space-lg border border-outline-variant/60 custom-shadow-resting hover:border-outline hover:custom-shadow-selected transition-all cursor-pointer group">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-secondary group-hover:text-primary transition-colors mb-space-md">
+<span class="material-symbols-outlined text-2xl">luggage</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-secondary font-medium">
+                Private Trip
+              </span>
+<!-- Radio Unchecked -->
+<span class="w-6 h-6 rounded-full border-2 border-outline-variant"></span>
+</div>
+</div>
+<h2 class="text-title-md font-title-md text-on-surface">Plan a Personal Trip</h2>
+<p class="text-body-md font-body-md text-secondary mt-1 mb-space-sm">
+            Organize transportation, stays, and budget for yourself or an existing private group.
+          </p>
+<div class="mt-4 pt-3 border-t border-outline-variant/30 flex items-center gap-2 text-secondary text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-sm">lock</span>
+<span>Only invited friends can view</span>
+</div>
+</div>
+</section>
+<!-- Form Container -->
+<form class="space-y-space-xl" onsubmit="event.preventDefault();">
+<!-- SECTION 1: Basic Trip Details -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg md:p-space-xl border border-outline-variant/40 custom-shadow-resting">
+<div class="flex items-center gap-2 mb-space-lg pb-space-sm border-b border-outline-variant/30">
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary font-bold text-title-sm">1</div>
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">Basic Trip Details</h3>
+<p class="text-body-sm font-body-sm text-secondary">Set the destination and travel timing for your upcoming journey.</p>
+</div>
+</div>
+<div class="space-y-space-md">
+<!-- Trip Title Input -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="trip-title">
+                Trip Title <span class="text-tertiary-container">*</span>
+</label>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all placeholder:text-secondary/60" id="trip-title" placeholder="e.g., Berlin Weekend Techno &amp; Flea Markets" type="text" value="Berlin Weekend &amp; Flea Market Crawl"/>
+<span class="absolute right-3.5 top-3.5 text-secondary text-sm">37/70</span>
+</div>
+</div>
+<!-- Two Column: Destination & Departure -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Destination -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="destination">
+                  Destination City/Country <span class="text-tertiary-container">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined text-primary absolute left-3.5 top-3.5 text-xl">pin_drop</span>
+<input class="w-full pl-11 pr-4 py-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all" id="destination" placeholder="Where are you going?" type="text" value="Berlin, Germany"/>
+</div>
+</div>
+<!-- Departing From -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="departure">
+                  Departing from <span class="text-tertiary-container">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined text-secondary absolute left-3.5 top-3.5 text-xl">near_me</span>
+<input class="w-full pl-11 pr-4 py-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all" id="departure" placeholder="Where do you start from?" type="text" value="Poznań, Poland"/>
+</div>
+</div>
+</div>
+<!-- Date Type Toggle & Selection -->
+<div class="pt-2">
+<label class="block text-label-md font-label-md text-on-surface mb-2">When do you want to travel?</label>
+<!-- Toggle buttons -->
+<div class="inline-flex p-1 rounded-xl bg-surface-container border border-outline-variant/40 mb-space-md">
+<button class="px-5 py-2 rounded-lg text-label-md font-label-md text-secondary hover:text-on-surface transition-colors" type="button">
+                  Exact Dates
+                </button>
+<button class="px-5 py-2 rounded-lg text-label-md font-label-md bg-surface-container-lowest text-primary font-semibold shadow-xs transition-all" type="button">
+                  Flexible Dates
+                </button>
+</div>
+<!-- Flexible Dates Controls -->
+<div class="p-space-md rounded-xl bg-surface-container-low border border-outline-variant/40 grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block text-label-sm font-label-sm text-secondary mb-1">Target Month</label>
+<div class="relative">
+<span class="material-symbols-outlined text-secondary absolute left-3.5 top-3 text-lg">calendar_month</span>
+<select class="w-full pl-10 pr-8 py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-body-sm font-body-sm focus:border-primary focus:ring-2 focus:ring-primary/15 appearance-none cursor-pointer">
+<option selected="">November 2026</option>
+<option>December 2026</option>
+<option>January 2027</option>
+<option>Spring Break 2027</option>
+</select>
+<span class="material-symbols-outlined text-secondary absolute right-3 top-3 pointer-events-none text-lg">arrow_drop_down</span>
+</div>
+</div>
+<div>
+<label class="block text-label-sm font-label-sm text-secondary mb-1">Duration Window</label>
+<div class="relative">
+<span class="material-symbols-outlined text-secondary absolute left-3.5 top-3 text-lg">schedule</span>
+<select class="w-full pl-10 pr-8 py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-body-sm font-body-sm focus:border-primary focus:ring-2 focus:ring-primary/15 appearance-none cursor-pointer">
+<option selected="">3–4 days (Weekend)</option>
+<option>1–2 days (Quick trip)</option>
+<option>5–7 days (Full week)</option>
+<option>10+ days (Grand tour)</option>
+</select>
+<span class="material-symbols-outlined text-secondary absolute right-3 top-3 pointer-events-none text-lg">arrow_drop_down</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Estimated Budget Style -->
+<div class="pt-2">
+<label class="block text-label-md font-label-md text-on-surface mb-2">Estimated Budget Style</label>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<!-- Low Budget (Selected) -->
+<button class="flex items-center gap-3 p-3.5 rounded-xl border-2 border-primary bg-surface-container text-left transition-all" type="button">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-label-sm">
+                    €
+                  </div>
+<div>
+<div class="text-label-md font-label-md text-primary font-semibold">Low Budget (&lt; €100)</div>
+<div class="text-label-sm font-label-sm text-secondary">Hostels, buses, student discounts</div>
+</div>
+</button>
+<!-- Balanced -->
+<button class="flex items-center gap-3 p-3.5 rounded-xl border border-outline-variant bg-surface-container-lowest hover:border-outline text-left transition-all" type="button">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-secondary font-bold text-label-sm">
+                    €€
+                  </div>
+<div>
+<div class="text-label-md font-label-md text-on-surface">Balanced (€100–€250)</div>
+<div class="text-label-sm font-label-sm text-secondary">Shared Airbnbs, casual diners</div>
+</div>
+</button>
+<!-- Comfort -->
+<button class="flex items-center gap-3 p-3.5 rounded-xl border border-outline-variant bg-surface-container-lowest hover:border-outline text-left transition-all" type="button">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-secondary font-bold text-label-sm">
+                    €€€
+                  </div>
+<div>
+<div class="text-label-md font-label-md text-on-surface">Comfort (€250+)</div>
+<div class="text-label-sm font-label-sm text-secondary">Private rooms, fast trains, dining out</div>
+</div>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 2: Travel Style & Vibe (Multi-select tags) -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg md:p-space-xl border border-outline-variant/40 custom-shadow-resting">
+<div class="flex items-center gap-2 mb-space-lg pb-space-sm border-b border-outline-variant/30">
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary font-bold text-title-sm">2</div>
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">Travel Style &amp; Vibe</h3>
+<p class="text-body-sm font-body-sm text-secondary">Select tags that describe the energy and expectations of this trip.</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-2.5">
+<!-- Tag 1 (Checked) -->
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-1.5 border-primary bg-surface-container text-primary font-semibold text-label-md font-label-md transition-all shadow-xs" type="button">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">savings</span>
+<span>Budget Traveler</span>
+<span class="material-symbols-outlined text-sm">check</span>
+</button>
+<!-- Tag 2 (Checked) -->
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-1.5 border-primary bg-surface-container text-primary font-semibold text-label-md font-label-md transition-all shadow-xs" type="button">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">museum</span>
+<span>Culture &amp; Museums</span>
+<span class="material-symbols-outlined text-sm">check</span>
+</button>
+<!-- Tag 3 (Checked) -->
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-1.5 border-primary bg-surface-container text-primary font-semibold text-label-md font-label-md transition-all shadow-xs" type="button">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">ramen_dining</span>
+<span>Food &amp; Street Eats</span>
+<span class="material-symbols-outlined text-sm">check</span>
+</button>
+<!-- Tag 4 (Checked) -->
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-1.5 border-primary bg-surface-container text-primary font-semibold text-label-md font-label-md transition-all shadow-xs" type="button">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<span>Flea Markets &amp; Vintage</span>
+<span class="material-symbols-outlined text-sm">check</span>
+</button>
+<!-- Tag 5 (Unchecked) -->
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-secondary hover:border-outline hover:text-on-surface text-label-md font-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-lg">nightlife</span>
+<span>Nightlife</span>
+<span class="material-symbols-outlined text-sm text-outline-variant">add</span>
+</button>
+<!-- Tag 6 (Unchecked) -->
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-secondary hover:border-outline hover:text-on-surface text-label-md font-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-lg">hiking</span>
+<span>Nature &amp; Walk</span>
+<span class="material-symbols-outlined text-sm text-outline-variant">add</span>
+</button>
+<!-- Tag 7 (Unchecked) -->
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-secondary hover:border-outline hover:text-on-surface text-label-md font-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-lg">photo_camera</span>
+<span>Photography</span>
+<span class="material-symbols-outlined text-sm text-outline-variant">add</span>
+</button>
+</div>
+</div>
+<!-- SECTION 3: Public Travel Buddies Settings -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg md:p-space-xl border border-outline-variant/40 custom-shadow-resting">
+<div class="flex items-center gap-2 mb-space-lg pb-space-sm border-b border-outline-variant/30">
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary font-bold text-title-sm">3</div>
+<div class="flex-grow flex items-center justify-between">
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">Public Travel Buddies Settings</h3>
+<p class="text-body-sm font-body-sm text-secondary">Specify who you are looking to travel with and your group dynamic.</p>
+</div>
+<span class="hidden sm:inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-medium">
+<span class="material-symbols-outlined text-sm">visibility</span> Public Discovery
+              </span>
+</div>
+</div>
+<div class="space-y-space-lg">
+<!-- Stepper / Selector: How many buddies wanted? -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5">
+                  How many buddies wanted?
+                </label>
+<div class="flex items-center justify-between p-2.5 rounded-xl border border-outline-variant bg-surface-container-lowest">
+<button aria-label="Decrease buddies" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary hover:text-on-surface hover:bg-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<div class="flex items-center gap-2 text-title-sm font-title-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl">person_add</span>
+<span>2–3 travel buddies</span>
+</div>
+<button aria-label="Increase buddies" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary hover:text-on-surface hover:bg-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</div>
+<!-- Group Preference -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5">
+                  Group Preference
+                </label>
+<div class="grid grid-cols-3 gap-2">
+<!-- Option 1: Selected -->
+<label class="flex flex-col items-center justify-center p-2.5 rounded-xl border-2 border-primary bg-surface-container cursor-pointer transition-all text-center">
+<input checked="" class="sr-only" name="preference" type="radio"/>
+<span class="text-label-sm font-label-sm font-semibold text-primary">Everyone Welcome</span>
+</label>
+<!-- Option 2 -->
+<label class="flex flex-col items-center justify-center p-2.5 rounded-xl border border-outline-variant bg-surface-container-lowest hover:border-outline cursor-pointer transition-all text-center">
+<input class="sr-only" name="preference" type="radio"/>
+<span class="text-label-sm font-label-sm text-secondary">Women Only</span>
+</label>
+<!-- Option 3 -->
+<label class="flex flex-col items-center justify-center p-2.5 rounded-xl border border-outline-variant bg-surface-container-lowest hover:border-outline cursor-pointer transition-all text-center">
+<input class="sr-only" name="preference" type="radio"/>
+<span class="text-label-sm font-label-sm text-secondary">Men Only</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Short Trip Vibe Description -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block text-label-md font-label-md text-on-surface" for="trip-vibe">
+                  Short Trip Vibe Description
+                </label>
+<span class="text-label-sm font-label-sm text-secondary">160/400 characters</span>
+</div>
+<textarea class="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all placeholder:text-secondary/60 leading-relaxed" id="trip-vibe" placeholder="Give future buddies a glimpse into your plan: travel style, schedule flexibility, must-see spots, and vibe..." rows="4">Looking for 2–3 easygoing exchange students to catch the Flixbus from Poznań, explore vintage shops around Kreuzberg, grab currywurst, and visit Museum Island!</textarea>
+</div>
+<!-- Privacy & Contact Note Callout Banner -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/60 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5" style="font-variation-settings: 'FILL' 1;">shield</span>
+<div class="text-body-sm font-body-sm text-on-surface">
+<strong class="font-semibold text-primary">Private by default:</strong>
+<span class="text-secondary ml-1">Your WhatsApp and Instagram details are never shown publicly and only shared after mutual approval.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Actions Bar -->
+<div class="pt-space-md border-t border-outline-variant/40 flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-2 text-secondary text-label-sm font-label-sm order-2 sm:order-1">
+<span class="material-symbols-outlined text-base">info</span>
+<span>You can edit dates, itineraries, and buddies anytime.</span>
+</div>
+<div class="flex items-center gap-space-md w-full sm:w-auto order-1 sm:order-2 justify-end">
+<!-- Cancel Button (Subtle Secondary) -->
+<button class="w-full sm:w-auto px-6 py-3 rounded-full text-secondary hover:text-on-surface hover:bg-surface-container text-label-md font-label-md transition-colors" type="button">
+              Cancel
+            </button>
+<!-- Primary CTA Button -->
+<button class="w-full sm:w-auto px-8 py-3 rounded-full bg-primary text-on-primary font-semibold text-label-md font-label-md shadow-md hover:bg-primary-container active:scale-[0.98] transition-all flex items-center justify-center gap-2" type="submit">
+<span>Publish Trip &amp; Find Buddies</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+</main>
+<!-- Footer (Shared Component Anchor) -->
+<footer class="w-full bg-surface-container-lowest border-t border-outline-variant/40 mt-space-xl">
+<div class="w-full py-space-xl px-margin max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-space-lg">
+<div class="flex flex-col items-center md:items-start gap-1">
+<div class="text-title-sm font-title-sm font-bold text-primary flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-xl">explore</span>
+<span>TripMate</span>
+</div>
+<p class="text-body-sm font-body-sm text-secondary text-center md:text-left">
+          © 2024 TripMate. Connecting Erasmus and exchange students across Europe.
+        </p>
+</div>
+<nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-label-sm font-label-sm text-secondary">
+<a class="hover:text-primary transition-colors duration-150" href="#">Community Guidelines</a>
+<a class="hover:text-primary transition-colors duration-150" href="#">Safety &amp; Verification</a>
+<a class="hover:text-primary transition-colors duration-150" href="#">Popular Student Hubs</a>
+<a class="hover:text-primary transition-colors duration-150" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors duration-150" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors duration-150" href="#">Language &amp; Currency</a>
+</nav>
+</div>
+</footer>
+</body></html>
