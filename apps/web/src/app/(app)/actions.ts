@@ -1,8 +1,9 @@
 "use server";
 
-import { profileSchema, toFieldErrors, type FieldErrors, type ProfileInput } from "@tripmate/shared";
+import { profileSchema, toFieldErrors } from "@tripmate/shared";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { formValues, type ActionState } from "@/lib/action-state";
 import { auth } from "@/lib/auth";
 import { requireUser } from "@/lib/session";
 import { upsertProfile } from "@/server/profile";
@@ -12,14 +13,9 @@ export async function signOutAction() {
   redirect("/login");
 }
 
-export type ProfileFormState = {
-  fieldErrors?: FieldErrors;
-  values?: Partial<ProfileInput>;
-};
-
-export async function saveProfileAction(_prev: ProfileFormState, formData: FormData): Promise<ProfileFormState> {
+export async function saveProfileAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireUser();
-  const values = Object.fromEntries(formData) as Record<string, string>;
+  const values = formValues(formData, ["travelStyles"]);
 
   const parsed = profileSchema.safeParse(values);
   if (!parsed.success) {
@@ -32,5 +28,5 @@ export async function saveProfileAction(_prev: ProfileFormState, formData: FormD
   }
   await upsertProfile(user.id, profile);
 
-  redirect("/dashboard");
+  redirect("/trips");
 }

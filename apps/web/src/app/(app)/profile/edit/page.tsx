@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Your profile" };
 
 export default function EditProfilePage() {
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-space-lg">
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-space-lg px-margin-mobile py-space-xl md:px-margin">
       <Suspense fallback={<p className="text-body-md text-secondary">Loading…</p>}>
         <EditProfile />
       </Suspense>
@@ -24,7 +24,7 @@ async function EditProfile() {
   return (
     <>
       <div className="flex flex-col gap-space-xs">
-        <h1 className="text-headline-lg-mobile text-on-surface">
+        <h1 className="text-headline-lg-mobile text-on-surface md:text-headline-lg">
           {isNew ? "Set up your profile" : "Edit your profile"}
         </h1>
         <p className="text-body-md text-secondary">
@@ -34,18 +34,20 @@ async function EditProfile() {
         </p>
       </div>
 
-      <div className="rounded-3xl border border-outline-variant/60 bg-surface-container-lowest p-space-lg shadow-level-1 md:p-space-xl">
-        <ProfileForm
-          isNew={isNew}
-          defaults={{
-            name: user.name,
-            homeCity: profile?.homeCity ?? "",
-            country: profile?.country ?? "",
-            university: profile?.university ?? "",
-            bio: profile?.bio ?? "",
-          }}
-        />
-      </div>
+      <ProfileForm
+        isNew={isNew}
+        defaults={{
+          name: user.name,
+          homeCity: profile?.homeCity ?? "",
+          country: profile?.country ?? "",
+          university: profile?.university ?? "",
+          bio: profile?.bio ?? "",
+          travelStyles: profile?.travelStyles ?? [],
+          gender: profile?.gender ?? "",
+          instagram: profile?.instagram ?? "",
+          whatsapp: profile?.whatsapp ?? "",
+        }}
+      />
     </>
   );
 }

@@ -1,39 +1,49 @@
 import { z } from "zod";
 import {
   BUDGET_STYLES,
+  CURRENCIES,
   DATE_MODES,
   DURATION_WINDOWS,
   GROUP_PREFERENCES,
   TRAVEL_STYLES,
   TRIP_VISIBILITIES,
 } from "../enums";
+import { optionalMoney, optionalText } from "./fields";
 
-// Mirrors the "Create a New Trip" flow in the design template.
-export const createTripSchema = z
+const optionalInt = z.preprocess(
+  (value) => (value === "" || value === null ? undefined : value),
+  z.coerce.number().int().min(1).max(20).optional(),
+);
+
+// Mirrors the "Create a New Trip" flow in the design template. Also used when editing.
+export const tripSchema = z
   .object({
     visibility: z.enum(TRIP_VISIBILITIES),
-    title: z.string().trim().min(3).max(70),
-    destination: z.string().trim().min(2).max(120),
-    departureCity: z.string().trim().min(2).max(120),
+    title: z.string().trim().min(3, "At least 3 characters").max(70),
+    destination: z.string().trim().min(2, "Required").max(120),
+    departureCity: z.string().trim().min(2, "Required").max(120),
 
     dateMode: z.enum(DATE_MODES),
-    startDate: z.iso.date().optional(),
-    endDate: z.iso.date().optional(),
-    targetMonth: z
-      .string()
-      .regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Expected YYYY-MM")
-      .optional(),
-    durationWindow: z.enum(DURATION_WINDOWS).optional(),
+    startDate: optionalText(10).pipe(z.iso.date().optional()),
+    endDate: optionalText(10).pipe(z.iso.date().optional()),
+    targetMonth: optionalText(7).pipe(
+      z
+        .string()
+        .regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Pick a month")
+        .optional(),
+    ),
+    durationWindow: z.preprocess((v) => v || undefined, z.enum(DURATION_WINDOWS).optional()),
 
     budgetStyle: z.enum(BUDGET_STYLES),
-    budgetTarget: z.number().nonnegative().optional(),
+    budgetTarget: optionalMoney(),
+    currency: z.enum(CURRENCIES).default("EUR"),
     travelStyles: z.array(z.enum(TRAVEL_STYLES)).max(TRAVEL_STYLES.length).default([]),
 
     // Only meaningful for public trips.
-    buddiesWantedMin: z.number().int().min(1).max(20).optional(),
-    buddiesWantedMax: z.number().int().min(1).max(20).optional(),
+    buddiesWantedMin: optionalInt,
+    buddiesWantedMax: optionalInt,
     groupPreference: z.enum(GROUP_PREFERENCES).default("everyone"),
-    vibeDescription: z.string().trim().max(400).optional(),
+    vibeDescription: optionalText(400),
   })
   .superRefine((trip, ctx) => {
     if (trip.dateMode === "exact") {
@@ -47,6 +57,15 @@ export const createTripSchema = z
       if (!trip.durationWindow) ctx.addIssue({ code: "custom", path: ["durationWindow"], message: "Required" });
     }
 
+    if (trip.visibility === "public") {
+      if (!trip.buddiesWantedMax) {
+        ctx.addIssue({ code: "custom", path: ["buddiesWantedMax"], message: "How many buddies are you looking for?" });
+      }
+      if (!trip.vibeDescription) {
+        ctx.addIssue({ code: "custom", path: ["vibeDescription"], message: "Tell others what the trip is about" });
+      }
+    }
+
     if (
       trip.buddiesWantedMin !== undefined &&
       trip.buddiesWantedMax !== undefined &&
@@ -56,12 +75,11 @@ export const createTripSchema = z
     }
   });
 
-export type CreateTripInput = z.input<typeof createTripSchema>;
-export type CreateTrip = z.output<typeof createTripSchema>;
+export type TripInput = z.input<typeof tripSchema>;
+export type TripData = z.output<typeof tripSchema>;
 
 export const tripApplicationSchema = z.object({
-  tripId: z.string().min(1),
-  message: z.string().trim().max(500).optional(),
+  message: z.string().trim().min(10, "Write a few words about yourself (10+ characters)").max(500),
 });
 
 export type TripApplicationInput = z.infer<typeof tripApplicationSchema>;

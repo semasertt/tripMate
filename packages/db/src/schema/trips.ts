@@ -20,6 +20,7 @@ import {
   dateMode,
   durationWindow,
   expenseCategory,
+  gender,
   groupPreference,
   memberRole,
   transportMode,
@@ -47,6 +48,12 @@ export const profile = pgTable("profile", {
   homeCity: text("home_city"),
   country: text("country"),
   bio: text("bio"),
+  travelStyles: travelStyle("travel_styles").array().notNull().default([]),
+  // Private: only used to check women-only / men-only trips.
+  gender: gender("gender"),
+  // Shared only with people on an accepted trip together.
+  instagram: text("instagram"),
+  whatsapp: text("whatsapp"),
   studentVerifiedAt: timestamp("student_verified_at", { withTimezone: true }),
   ...timestamps,
 });

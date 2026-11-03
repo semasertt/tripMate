@@ -13,6 +13,7 @@
     "@base-ui/react": "^1.9.0",
     "@tripmate/db": "*",
     "@tripmate/shared": "*",
+    "zod": "^4.6.7",
     "better-auth": "^1.7.15",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.4.0",

@@ -9,6 +9,8 @@ loadEnv({ path: path.resolve(process.cwd(), "../../.env"), quiet: true });
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // The old signed-in home; My Trips replaced it.
+  redirects: async () => [{ source: "/dashboard", destination: "/trips", permanent: false }],
   turbopack: {
     rules: {
       "*.css": {

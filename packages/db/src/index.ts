@@ -13,3 +13,5 @@ export const db = drizzle(neon(databaseUrl), { schema });
 
 export type Database = typeof db;
 export { schema };
+// Query helpers, re-exported so apps don't need their own drizzle-orm dependency.
+export { and, asc, count, desc, eq, gte, ilike, inArray, isNull, lt, ne, or, sql, sum } from "drizzle-orm";

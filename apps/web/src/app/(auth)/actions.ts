@@ -46,7 +46,7 @@ export async function signInAction(_prev: AuthFormState, formData: FormData): Pr
     return { error: authErrorMessage(error), values };
   }
 
-  redirect("/dashboard");
+  redirect("/trips");
 }
 
 function authErrorMessage(error: unknown): string {

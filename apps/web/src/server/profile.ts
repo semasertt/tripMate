@@ -19,6 +19,10 @@ export async function upsertProfile(userId: string, input: Omit<Profile, "name">
     country: input.country,
     university: input.university ?? null,
     bio: input.bio ?? null,
+    travelStyles: input.travelStyles,
+    gender: input.gender ?? null,
+    instagram: input.instagram ?? null,
+    whatsapp: input.whatsapp ?? null,
   };
 
   await db

@@ -6,6 +6,7 @@ import {
   DATE_MODES,
   DURATION_WINDOWS,
   EXPENSE_CATEGORIES,
+  GENDERS,
   GROUP_PREFERENCES,
   MEMBER_ROLES,
   TRANSPORT_MODES,
@@ -26,3 +27,4 @@ export const applicationStatus = pgEnum("application_status", APPLICATION_STATUS
 export const transportMode = pgEnum("transport_mode", TRANSPORT_MODES);
 export const bookingStatus = pgEnum("booking_status", BOOKING_STATUSES);
 export const expenseCategory = pgEnum("expense_category", EXPENSE_CATEGORIES);
+export const gender = pgEnum("gender", GENDERS);

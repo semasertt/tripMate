@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 // DESIGN.md "Form Inputs": white field, 1.5px soft border, 12px radius, glowing focus ring.
 const fieldClasses =

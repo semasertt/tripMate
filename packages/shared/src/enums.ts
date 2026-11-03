@@ -44,3 +44,10 @@ export type BookingStatus = (typeof BOOKING_STATUSES)[number];
 
 export const EXPENSE_CATEGORIES = ["transport", "accommodation", "activities_food", "other"] as const;
 export type ExpenseCategory = (typeof EXPENSE_CATEGORIES)[number];
+
+// Only used to enforce women-only / men-only trips; never shown publicly.
+export const GENDERS = ["woman", "man", "non_binary", "prefer_not_to_say"] as const;
+export type Gender = (typeof GENDERS)[number];
+
+export const CURRENCIES = ["EUR", "PLN", "CZK", "HUF", "DKK", "SEK", "CHF", "GBP"] as const;
+export type Currency = (typeof CURRENCIES)[number];
