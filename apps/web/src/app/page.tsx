@@ -1,5 +1,6 @@
-import { Compass, Plus, Users } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowRight, Compass } from "lucide-react";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function Home() {
   return (
@@ -22,17 +23,13 @@ export default function Home() {
       </div>
 
       <div className="flex flex-wrap gap-space-md">
-        <Button size="lg">
-          <Plus data-icon="inline-start" />
-          Plan a Trip
-        </Button>
-        <Button size="lg" variant="subtle">
-          Explore Trips
-        </Button>
-        <Button size="lg" variant="accent">
-          <Users data-icon="inline-start" />
-          Find Buddies
-        </Button>
+        <Link href="/signup" className={buttonVariants({ size: "lg" })}>
+          Get started
+          <ArrowRight data-icon="inline-end" />
+        </Link>
+        <Link href="/login" className={buttonVariants({ size: "lg", variant: "subtle" })}>
+          Log in
+        </Link>
       </div>
     </main>
   );
