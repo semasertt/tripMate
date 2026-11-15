@@ -75,8 +75,8 @@ export function TripForm({ tripId, defaults, cancelHref }: { tripId: string | nu
           icon={<Users className="size-5" />}
           badge="Public Trip"
           title="Find Travel Buddies"
-          body="Share your travel idea with fellow exchange students and connect with compatible companions."
-          footer={<><ShieldCheck className="size-3.5" /> Visible to signed-in TripMate students</>}
+          body="Share your travel idea and connect with compatible travel companions."
+          footer={<><ShieldCheck className="size-3.5" /> Visible to signed-in TripMate members</>}
         />
         <VisibilityCard
           selected={!isPublic}
@@ -269,7 +269,7 @@ export function TripForm({ tripId, defaults, cancelHref }: { tripId: string | nu
               name="vibeDescription"
               maxLength={400}
               rows={4}
-              placeholder="Looking for 2–3 easygoing exchange students to catch the FlixBus from Poznań, explore vintage shops around Kreuzberg and visit Museum Island!"
+              placeholder="Looking for 2–3 easygoing people to catch the FlixBus from Poznań, explore vintage shops around Kreuzberg and visit Museum Island!"
               value={vibe}
               onChange={(e) => setVibe(e.target.value)}
               {...invalid("vibeDescription")}

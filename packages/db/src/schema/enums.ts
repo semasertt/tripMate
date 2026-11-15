@@ -9,6 +9,8 @@ import {
   GENDERS,
   GROUP_PREFERENCES,
   MEMBER_ROLES,
+  REPORT_REASONS,
+  REPORT_STATUSES,
   TRANSPORT_MODES,
   TRAVEL_STYLES,
   TRIP_STATUSES,
@@ -28,3 +30,5 @@ export const transportMode = pgEnum("transport_mode", TRANSPORT_MODES);
 export const bookingStatus = pgEnum("booking_status", BOOKING_STATUSES);
 export const expenseCategory = pgEnum("expense_category", EXPENSE_CATEGORIES);
 export const gender = pgEnum("gender", GENDERS);
+export const reportReason = pgEnum("report_reason", REPORT_REASONS);
+export const reportStatus = pgEnum("report_status", REPORT_STATUSES);

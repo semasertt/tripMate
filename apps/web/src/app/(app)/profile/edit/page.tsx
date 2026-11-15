@@ -29,8 +29,8 @@ async function EditProfile() {
         </h1>
         <p className="text-body-md text-secondary">
           {isNew
-            ? "Tell other students a bit about yourself. You can change this any time."
-            : "This is what other students see on your profile."}
+            ? "Tell other travellers a bit about yourself. You can change this any time."
+            : "This is what other travellers see on your profile."}
         </p>
       </div>
 

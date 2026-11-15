@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     default: "TripMate",
     template: "%s · TripMate",
   },
-  description: "Plan trips and find travel buddies across Europe — built for exchange students.",
+  description: "Find travel buddies, plan trips together and keep every memory in one place.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

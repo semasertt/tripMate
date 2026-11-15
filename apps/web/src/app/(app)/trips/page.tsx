@@ -25,7 +25,7 @@ export default function MyTripsPage({ searchParams }: PageProps<"/trips">) {
         <div className="flex flex-col gap-space-sm">
           <Badge variant="primary" className="px-3 py-1">
             <Luggage />
-            Exchange Student Itinerary Space
+            Your Travel Space
           </Badge>
           <h1 className="text-headline-lg-mobile text-on-surface md:text-display-lg">My Trips</h1>
           <p className="text-body-lg text-secondary">Your adventures, plans and memories in one place.</p>

@@ -13,14 +13,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { STUDENT_HUBS } from "@/lib/places";
+import { POPULAR_DESTINATIONS } from "@/lib/places";
 
 const FEATURES = [
   {
     icon: Users,
     tone: "bg-primary-fixed text-primary",
     title: "Find Your Travel People",
-    body: "Connect with students who share your destination, budget and travel style. No awkward forums, no endless group chats.",
+    body: "Connect with travellers who share your destination, budget and travel style. No awkward forums, no endless group chats.",
     link: { href: "/explore", label: "Browse open trips" },
   },
   {
@@ -67,14 +67,14 @@ export default function LandingPage() {
       <section className="mx-auto grid w-full max-w-7xl items-center gap-space-xl px-margin-mobile py-space-xl md:px-margin lg:grid-cols-2 lg:py-20">
         <div className="flex flex-col gap-space-lg">
           <Badge variant="primary" className="px-3 py-1">
-            Built for Erasmus &amp; exchange students
+            Travel together, plan together
           </Badge>
           <h1 className="text-display-lg-mobile text-on-surface md:text-display-lg">
             Every great trip starts with the <span className="text-primary">right people</span>.
           </h1>
           <p className="max-w-xl text-body-lg text-secondary">
-            Find travel buddies, plan weekend adventures and keep every memory in one place — designed for Erasmus
-            and exchange students in Europe.
+            Find travel buddies, plan weekend adventures and keep every memory in one place — whether you are
+            studying, working or just love to explore.
           </p>
           <div className="flex flex-wrap gap-space-md">
             <Link href="/explore" className={buttonVariants({ size: "lg" })}>
@@ -91,8 +91,8 @@ export default function LandingPage() {
         <div className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-level-3">
             <Image
-              src="/images/places/hero-students.jpg"
-              alt="Exchange students sitting together in an Amsterdam square"
+              src="/images/places/hero.jpg"
+              alt="Friends sitting together in an Amsterdam square"
               fill
               priority
               sizes="(min-width: 1024px) 50vw, 100vw"
@@ -118,12 +118,12 @@ export default function LandingPage() {
       <section className="bg-surface-container-low/60 py-space-xl md:py-20">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-space-xl px-margin-mobile md:px-margin">
           <div className="mx-auto flex max-w-2xl flex-col gap-space-sm text-center">
-            <p className="text-label-sm tracking-widest text-primary uppercase">Built for Erasmus life</p>
+            <p className="text-label-sm tracking-widest text-primary uppercase">Built for real trips</p>
             <h2 className="text-headline-lg-mobile text-on-surface md:text-headline-lg">
               Travel lighter, meet authentic friends
             </h2>
             <p className="text-body-md text-secondary">
-              Skip scattered chat threads and spreadsheets. TripMate brings every step of student travel together.
+              Skip scattered chat threads and spreadsheets. TripMate brings every step of travelling together into one place.
             </p>
           </div>
           <div className="grid gap-gutter-mobile md:grid-cols-3 md:gap-gutter">
@@ -180,12 +180,12 @@ export default function LandingPage() {
         </ol>
       </section>
 
-      {/* Student hubs */}
+      {/* Popular destinations */}
       <section className="mx-auto flex w-full max-w-7xl flex-col gap-space-xl px-margin-mobile pb-space-xl md:px-margin md:pb-20">
         <div className="flex items-end justify-between gap-space-md">
           <div className="flex flex-col gap-space-sm">
             <p className="text-label-sm tracking-widest text-primary uppercase">Top destinations</p>
-            <h2 className="text-headline-lg-mobile text-on-surface md:text-headline-lg">Popular Student Hubs</h2>
+            <h2 className="text-headline-lg-mobile text-on-surface md:text-headline-lg">Popular Destinations</h2>
           </div>
           <Link href="/explore" className="flex shrink-0 items-center gap-1 text-label-md text-primary hover:underline">
             All trips
@@ -193,7 +193,7 @@ export default function LandingPage() {
           </Link>
         </div>
         <div className="grid gap-gutter-mobile sm:grid-cols-2 md:gap-gutter lg:grid-cols-3">
-          {STUDENT_HUBS.map((hub) => (
+          {POPULAR_DESTINATIONS.map((hub) => (
             <Link
               key={hub.city}
               href={`/explore?q=${encodeURIComponent(hub.city)}`}
@@ -232,7 +232,7 @@ export default function LandingPage() {
             </Badge>
             <h2 className="text-headline-lg-mobile md:text-headline-lg">Ready for your next weekend escape?</h2>
             <p className="text-body-md text-on-primary/85">
-              Join international students discovering hidden gems across Europe. It&apos;s free.
+              Join travellers discovering hidden gems together. It&apos;s free.
             </p>
           </div>
           <div className="flex flex-wrap gap-space-md">

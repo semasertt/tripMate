@@ -17,9 +17,9 @@ export function coverFor(destination: string) {
   return COVERS.find(([pattern]) => pattern.test(destination))?.[1] ?? null;
 }
 
-// Landing page "Popular Student Hubs".
-export const STUDENT_HUBS = [
-  { city: "Poznań", country: "Poland", image: "/images/places/poznan.jpg", blurb: "Affordable student cafés and direct trains to Berlin." },
+// Landing page "Popular Destinations".
+export const POPULAR_DESTINATIONS = [
+  { city: "Poznań", country: "Poland", image: "/images/places/poznan.jpg", blurb: "Affordable cafés and direct trains to Berlin." },
   { city: "Berlin", country: "Germany", image: "/images/places/berlin.jpg", blurb: "Underground techno, museum island discounts and flea markets." },
   { city: "Prague", country: "Czechia", image: "/images/places/prague.jpg", blurb: "Castle hikes, iconic bridges and cheap craft beer." },
   { city: "Amsterdam", country: "Netherlands", image: "/images/places/amsterdam.jpg", blurb: "Canal bike rides, world-class galleries and park picnics." },

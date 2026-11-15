@@ -70,7 +70,7 @@ export default function ExplorePage({ searchParams }: PageProps<"/explore">) {
         <div className="flex flex-col gap-space-sm">
           <Badge variant="primary" className="px-3 py-1">
             <Users />
-            Student Travel Community
+            Travel Community
           </Badge>
           <h1 className="text-headline-lg-mobile text-on-surface md:text-display-lg">Explore Trips</h1>
           <p className="text-body-lg text-secondary">
@@ -217,7 +217,7 @@ async function Results({ searchParams }: { searchParams: Promise<Params> }) {
           <p className="max-w-md text-body-sm text-secondary">
             {hasFilters
               ? "Try another month or fewer filters — or post the trip yourself and let others find you."
-              : "Be the first: post a trip and let other students join you."}
+              : "Be the first: post a trip and let other travellers join you."}
           </p>
           <div className="flex flex-wrap justify-center gap-space-sm">
             {hasFilters && (

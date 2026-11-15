@@ -12,21 +12,28 @@ import { firstName } from "@/lib/format";
 import { requireUser } from "@/lib/session";
 import { getPublicProfile } from "@/server/trip-view";
 import { listPublicTripsByHost } from "@/server/trips";
+import { SavedNotice } from "./saved-notice";
 
 export const metadata: Metadata = { title: "Profile" };
 
-export default function UserPage({ params }: PageProps<"/users/[userId]">) {
+export default function UserPage({ params, searchParams }: PageProps<"/users/[userId]">) {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-space-xl px-margin-mobile py-space-xl md:px-margin">
       <Suspense fallback={<div className="h-64 animate-pulse rounded-3xl bg-surface-container-low" />}>
-        <UserProfile params={params} />
+        <UserProfile params={params} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function UserProfile({ params }: { params: Promise<{ userId: string }> }) {
-  const [{ userId }, viewer] = await Promise.all([params, requireUser()]);
+async function UserProfile({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ userId: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const [{ userId }, query, viewer] = await Promise.all([params, searchParams, requireUser()]);
   const person = await getPublicProfile(userId);
   if (!person) notFound();
   const trips = await listPublicTripsByHost(userId);
@@ -34,6 +41,7 @@ async function UserProfile({ params }: { params: Promise<{ userId: string }> }) 
 
   return (
     <>
+      {isMe && query.saved && <SavedNotice welcome={query.saved === "welcome"} />}
       <section className="flex flex-col gap-space-lg rounded-3xl border border-outline-variant/60 bg-surface-container-lowest p-space-lg shadow-level-1 md:flex-row md:items-start md:p-space-xl">
         <Avatar name={person.name} size="xl" />
         <div className="flex flex-1 flex-col gap-space-sm">

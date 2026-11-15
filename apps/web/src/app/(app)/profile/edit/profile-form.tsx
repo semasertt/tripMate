@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import { GENDER_LABELS, GENDERS, TRAVEL_STYLE_LABELS, TRAVEL_STYLES } from "@tripmate/shared";
 import { FormAlert } from "@/components/form-alert";
 import { FormField } from "@/components/form-field";
+import { useFocusFirstError } from "@/components/use-focus-first-error";
 import { Button } from "@/components/ui/button";
 import { ChipInput } from "@/components/ui/chip";
 import { Input, Textarea } from "@/components/ui/input";
@@ -29,10 +30,11 @@ export function ProfileForm({ isNew, defaults }: { isNew: boolean; defaults: Pro
   const errors = state.fieldErrors ?? {};
   const values = { ...defaults, ...(state.values as Partial<ProfileFormDefaults> | undefined) };
   const invalid = (key: string) => ({ "aria-invalid": !!errors[key], "aria-describedby": `${key}-message` });
+  const formRef = useFocusFirstError(state);
 
   return (
-    <form action={formAction} className="flex flex-col gap-space-lg" noValidate>
-      <FormAlert message={state.error} />
+    <form ref={formRef} action={formAction} className="flex flex-col gap-space-lg" noValidate>
+      <FormAlert message={state.error ?? (state.fieldErrors ? "Please fix the highlighted fields." : undefined)} />
 
       <Card title="About you">
         <FormField id="name" label="Full name" error={errors.name}>
@@ -57,7 +59,7 @@ export function ProfileForm({ isNew, defaults }: { isNew: boolean; defaults: Pro
             id="bio"
             name="bio"
             maxLength={300}
-            placeholder="Erasmus student who loves night trains and flea markets."
+            placeholder="Loves night trains, flea markets and good coffee."
             defaultValue={values.bio}
             {...invalid("bio")}
           />

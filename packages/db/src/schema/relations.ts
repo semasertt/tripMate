@@ -1,5 +1,7 @@
 import { relations } from "drizzle-orm";
 import { user } from "./auth";
+import { memory, photo } from "./journal";
+import { report } from "./safety";
 import {
   accommodation,
   activity,
@@ -31,6 +33,8 @@ export const tripRelations = relations(trip, ({ one, many }) => ({
   activities: many(activity),
   expenses: many(expense),
   checklistItems: many(checklistItem),
+  memories: many(memory),
+  photos: many(photo),
 }));
 
 export const tripMemberRelations = relations(tripMember, ({ one }) => ({
@@ -62,4 +66,21 @@ export const expenseRelations = relations(expense, ({ one }) => ({
 
 export const checklistItemRelations = relations(checklistItem, ({ one }) => ({
   trip: one(trip, { fields: [checklistItem.tripId], references: [trip.id] }),
+}));
+
+export const memoryRelations = relations(memory, ({ one, many }) => ({
+  trip: one(trip, { fields: [memory.tripId], references: [trip.id] }),
+  author: one(user, { fields: [memory.authorId], references: [user.id] }),
+  photos: many(photo),
+}));
+
+export const photoRelations = relations(photo, ({ one }) => ({
+  trip: one(trip, { fields: [photo.tripId], references: [trip.id] }),
+  memory: one(memory, { fields: [photo.memoryId], references: [memory.id] }),
+}));
+
+export const reportRelations = relations(report, ({ one }) => ({
+  reporter: one(user, { fields: [report.reporterId], references: [user.id]}),
+  targetUser: one(user, { fields: [report.targetUserId], references: [user.id]}),
+  targetTrip: one(trip, { fields: [report.targetTripId], references: [trip.id] }),
 }));

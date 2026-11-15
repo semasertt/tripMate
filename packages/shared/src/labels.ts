@@ -7,6 +7,7 @@ import type {
   ExpenseCategory,
   Gender,
   GroupPreference,
+  ReportReason,
   TransportMode,
   TravelStyle,
   TripStatus,
@@ -82,4 +83,13 @@ export const GENDER_LABELS: Record<Gender, string> = {
   man: "Man",
   non_binary: "Non-binary",
   prefer_not_to_say: "Prefer not to say",
+};
+
+export const REPORT_REASON_LABELS: Record<ReportReason, string> = {
+  harassment: "Harassment or bullying",
+  fake_profile: "Fake profile",
+  spam: "Spam or scam",
+  inappropriate: "Inappropriate content",
+  safety: "I feel unsafe",
+  other: "Something else",
 };

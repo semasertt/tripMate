@@ -387,7 +387,7 @@ function Overview({
             <ChecklistDialog tripId={trip.id} />
           </div>
           {plan.checklist.length === 0 ? (
-            <p className="text-body-sm text-secondary">Add things like your passport, student card or chargers.</p>
+            <p className="text-body-sm text-secondary">Add things like your passport, travel cards or chargers.</p>
           ) : (
             <ul className="flex flex-col gap-space-sm">
               {plan.checklist.map((c) => (

@@ -146,7 +146,7 @@ function ApplyDialog({ tripId, hostName, reapply }: { tripId: string; hostName: 
             autoFocus
             aria-invalid={!!errors.message}
             aria-describedby="message-message"
-            placeholder="Hi! I'm on Erasmus in Poznań too and love budget trips and museums. I'm flexible with dates…"
+            placeholder="Hi! I'm based in Poznań too and love budget trips and museums. I'm flexible with dates…"
             defaultValue={typeof state.values?.message === "string" ? state.values.message : ""}
           />
         </FormField>

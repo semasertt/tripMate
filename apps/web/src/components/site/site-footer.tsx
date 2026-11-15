@@ -7,7 +7,7 @@ export function SiteFooter() {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-space-md px-margin-mobile py-space-lg md:flex-row md:items-center md:justify-between md:px-margin">
         <div className="flex flex-col gap-space-xs">
           <Logo />
-          <p className="text-body-sm text-secondary">Connecting Erasmus and exchange students across Europe.</p>
+          <p className="text-body-sm text-secondary">Find travel buddies and plan trips together.</p>
         </div>
         <nav className="flex flex-wrap gap-x-space-lg gap-y-space-sm text-label-md text-on-surface-variant">
           <Link href="/explore" className="hover:text-primary">

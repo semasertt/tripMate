@@ -1,6 +1,6 @@
 # TripMate
 
-Trip planning and travel-buddy matching for exchange students in Europe.
+Find travel buddies, plan trips together and keep every memory in one place.
 
 ## Structure
 

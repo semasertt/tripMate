@@ -51,3 +51,9 @@ export type Gender = (typeof GENDERS)[number];
 
 export const CURRENCIES = ["EUR", "PLN", "CZK", "HUF", "DKK", "SEK", "CHF", "GBP"] as const;
 export type Currency = (typeof CURRENCIES)[number];
+
+export const REPORT_REASONS = ["harassment", "fake_profile", "spam", "inappropriate", "safety", "other"] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number];
+
+export const REPORT_STATUSES = ["open", "resolved"] as const;
+export type ReportStatus = (typeof REPORT_STATUSES)[number];
