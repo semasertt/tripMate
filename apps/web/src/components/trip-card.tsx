@@ -6,6 +6,7 @@ import {
   TRAVEL_STYLE_LABELS,
 } from "@tripmate/shared";
 import { Avatar } from "@/components/avatar";
+import { mediaUrl } from "@/lib/media-url";
 import { TripCover } from "@/components/trip-cover";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -99,7 +100,7 @@ export function TripCard({ trip }: { trip: ExploreTrip }) {
 
         <div className="mt-auto flex items-center justify-between gap-space-sm border-t border-outline-variant/40 pt-space-md">
           <div className="flex min-w-0 items-center gap-space-sm">
-            <Avatar name={trip.host.name} size="sm" />
+            <Avatar name={trip.host.name} src={mediaUrl(trip.host.image)} size="sm" />
             <div className="min-w-0">
               <p className="truncate text-label-md text-on-surface">{trip.host.name}</p>
               {trip.host.university && <p className="truncate text-label-sm font-normal text-secondary">{trip.host.university}</p>}

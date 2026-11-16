@@ -1,14 +1,22 @@
 "use client";
 
 import { Menu } from "@base-ui/react/menu";
-import { LogOut, Pencil, Luggage, UserRound } from "lucide-react";
+import { Flag, LogOut, Luggage, Pencil, Settings, UserRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Avatar } from "@/components/avatar";
 
 const itemClass =
   "flex cursor-default items-center gap-space-sm rounded-lg px-3 py-2.5 text-label-md text-on-surface outline-none select-none data-highlighted:bg-surface-container-low [&_svg]:size-4 [&_svg]:text-on-surface-variant";
 
-export function UserMenu({ user, signOut }: { user: { id: string; name: string; email: string }; signOut: () => Promise<void> }) {
+export function UserMenu({
+  user,
+  isAdmin,
+  signOut,
+}: {
+  user: { id: string; name: string; email: string; image: string | null };
+  isAdmin: boolean;
+  signOut: () => Promise<void>;
+}) {
   const router = useRouter();
 
   return (
@@ -17,7 +25,7 @@ export function UserMenu({ user, signOut }: { user: { id: string; name: string; 
         aria-label="Account menu"
         className="rounded-full outline-none focus-visible:ring-3 focus-visible:ring-primary/30"
       >
-        <Avatar name={user.name} />
+        <Avatar name={user.name} src={user.image} />
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner sideOffset={8} align="end" className="z-50 outline-none">
@@ -27,9 +35,9 @@ export function UserMenu({ user, signOut }: { user: { id: string; name: string; 
               <p className="truncate text-body-sm text-secondary">{user.email}</p>
             </div>
             <Menu.Separator className="my-1 h-px bg-outline-variant/60" />
-            <Menu.Item className={itemClass} onClick={() => router.push(`/users/${user.id}`)}>
+            <Menu.Item className={itemClass} onClick={() => router.push("/profile")}>
               <UserRound />
-              View profile
+              My profile
             </Menu.Item>
             <Menu.Item className={itemClass} onClick={() => router.push("/profile/edit")}>
               <Pencil />
@@ -39,6 +47,16 @@ export function UserMenu({ user, signOut }: { user: { id: string; name: string; 
               <Luggage />
               My trips
             </Menu.Item>
+            <Menu.Item className={itemClass} onClick={() => router.push("/settings")}>
+              <Settings />
+              Settings
+            </Menu.Item>
+            {isAdmin && (
+              <Menu.Item className={itemClass} onClick={() => router.push("/admin/reports")}>
+                <Flag />
+                Reports (admin)
+              </Menu.Item>
+            )}
             <Menu.Separator className="my-1 h-px bg-outline-variant/60" />
             <Menu.Item className={itemClass} onClick={() => signOut()}>
               <LogOut />

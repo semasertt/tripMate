@@ -28,6 +28,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { formatDate, formatMoney, formatTripDates, formatTripLength, pluralize } from "@/lib/format";
 import { getProfile } from "@/server/profile";
 import { getTripPlan, type TripView } from "@/server/trip-view";
+import { ReportDialog } from "@/components/safety-menu";
 import { ApplyCard } from "./apply-card";
 
 // What a non-member sees on a public trip (design: "Trip Details & Apply Flow").
@@ -148,7 +149,7 @@ export async function TripDetails({ view, viewerId }: { view: TripView; viewerId
                   href={`/users/${m.person.id}`}
                   className="flex flex-col items-center gap-1 rounded-2xl bg-surface-container-low/70 p-space-md text-center hover:bg-surface-container-low"
                 >
-                  <Avatar name={m.person.name} size="lg" />
+                  <Avatar name={m.person.name} src={m.person.image} size="lg" />
                   <Badge variant={m.role === "host" ? "solid" : "success"} className="-mt-3">
                     {m.role === "host" ? "Host" : "Confirmed"}
                   </Badge>
@@ -177,7 +178,7 @@ export async function TripDetails({ view, viewerId }: { view: TripView; viewerId
           <section className="flex flex-col gap-space-md rounded-3xl border border-outline-variant/60 bg-surface-container-lowest p-space-lg shadow-level-1">
             <p className="text-label-sm tracking-wider text-secondary uppercase">Trip organizer</p>
             <div className="flex items-center gap-space-md">
-              <Avatar name={host.name} size="lg" />
+              <Avatar name={host.name} src={host.image} size="lg" />
               <div>
                 <p className="text-title-md text-on-surface">{host.name}</p>
                 {host.university && (
@@ -215,6 +216,9 @@ export async function TripDetails({ view, viewerId }: { view: TripView; viewerId
             <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" />
             Meet in public places first and trust your instincts. You can always withdraw before the trip.
           </p>
+          <div className="flex justify-center">
+            <ReportDialog userId={host.id} tripId={trip.id} name={host.name} label="Report this trip" />
+          </div>
         </aside>
       </div>
     </div>

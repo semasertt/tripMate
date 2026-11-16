@@ -8,8 +8,9 @@ import type {
   TripData,
   TripStatus,
 } from "@tripmate/shared";
-import { assertHost } from "./access";
+import { assertEmailVerified, assertHost } from "./access";
 import { notFound } from "./errors";
+import { notBlockedSql } from "./safety";
 
 const { trip, tripMember, tripApplication, user, profile, activity, expense } = schema;
 
@@ -43,6 +44,7 @@ function toTripValues(data: TripData) {
 }
 
 export async function createTrip(userId: string, data: TripData) {
+  if (data.visibility === "public") await assertEmailVerified(userId);
   const id = crypto.randomUUID();
   // neon-http has no interactive transactions; batch runs both inserts in one transaction.
   await db.batch([
@@ -54,6 +56,7 @@ export async function createTrip(userId: string, data: TripData) {
 
 export async function updateTrip(userId: string, tripId: string, data: TripData) {
   await assertHost(tripId, userId);
+  if (data.visibility === "public") await assertEmailVerified(userId);
   await db.update(trip).set(toTripValues(data)).where(eq(trip.id, tripId));
 }
 
@@ -87,6 +90,7 @@ export type ExploreFilters = {
   style?: TravelStyle;
   sort?: "upcoming" | "recent";
   hostId?: string; // not a URL filter; used by profile pages
+  viewerId?: string; // hides trips of people the viewer blocked or was blocked by
 };
 
 const exactDays = sql`(${trip.endDate} - ${trip.startDate} + 1)`;
@@ -115,6 +119,7 @@ export async function listPublicTrips(filters: ExploreFilters) {
     );
   }
   if (filters.hostId) conditions.push(eq(trip.hostId, filters.hostId));
+  if (filters.viewerId) conditions.push(notBlockedSql(filters.viewerId, trip.hostId));
   if (filters.budget) conditions.push(eq(trip.budgetStyle, filters.budget));
   if (filters.group) conditions.push(eq(trip.groupPreference, filters.group));
   if (filters.style) conditions.push(sql`${filters.style} = any(${trip.travelStyles})`);
@@ -142,7 +147,7 @@ export async function listPublicTrips(filters: ExploreFilters) {
       buddiesWantedMin: trip.buddiesWantedMin,
       buddiesWantedMax: trip.buddiesWantedMax,
       acceptedBuddies,
-      host: { id: user.id, name: user.name, university: profile.university },
+      host: { id: user.id, name: user.name, image: user.image, university: profile.university },
     })
     .from(trip)
     .innerJoin(user, eq(user.id, trip.hostId))
@@ -152,7 +157,7 @@ export async function listPublicTrips(filters: ExploreFilters) {
     .limit(60);
 }
 
-export const listPublicTripsByHost = (hostId: string) => listPublicTrips({ hostId });
+export const listPublicTripsByHost = (hostId: string, viewerId: string) => listPublicTrips({ hostId, viewerId });
 
 export type ExploreTrip = Awaited<ReturnType<typeof listPublicTrips>>[number];
 

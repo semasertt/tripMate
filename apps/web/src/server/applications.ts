@@ -1,7 +1,9 @@
 import "server-only";
 import { and, db, eq, schema } from "@tripmate/db";
-import { assertHost, getTripRole } from "./access";
+import { assertEmailVerified, assertHost, getTripRole } from "./access";
 import { conflict, forbidden, notFound } from "./errors";
+import { notifyDecision, notifyNewApplication } from "./notifications";
+import { isBlockedEitherWay } from "./safety";
 
 const { tripApplication, tripMember } = schema;
 
@@ -16,8 +18,10 @@ async function countBuddies(tripId: string) {
 export async function applyToTrip(userId: string, tripId: string, message: string) {
   const t = await db.query.trip.findFirst({ where: (t, { eq }) => eq(t.id, tripId) });
   if (!t || t.visibility !== "public") throw notFound();
+  if (await isBlockedEitherWay(userId, t.hostId)) throw notFound();
   if (t.status !== "planning" && t.status !== "confirmed") throw conflict("This trip is no longer taking applications.");
   if (await getTripRole(tripId, userId)) throw conflict("You're already on this trip.");
+  await assertEmailVerified(userId);
 
   if (t.groupPreference !== "everyone") {
     const me = await db.query.profile.findFirst({
@@ -51,6 +55,7 @@ export async function applyToTrip(userId: string, tripId: string, message: strin
   } else {
     await db.insert(tripApplication).values({ tripId, applicantId: userId, message });
   }
+  notifyNewApplication(tripId, userId);
 }
 
 export async function withdrawApplication(userId: string, tripId: string) {
@@ -79,6 +84,7 @@ export async function decideApplication(hostId: string, applicationId: string, a
       .update(tripApplication)
       .set({ status: "rejected", decidedAt: new Date() })
       .where(eq(tripApplication.id, applicationId));
+    notifyDecision(application.tripId, application.applicantId, false);
     return;
   }
 
@@ -100,6 +106,7 @@ export async function decideApplication(hostId: string, applicationId: string, a
       .values({ tripId: application.tripId, userId: application.applicantId, role: "member" })
       .onConflictDoNothing(),
   ]);
+  notifyDecision(application.tripId, application.applicantId, true);
 }
 
 // A buddy leaves a trip they were accepted to. The host deletes the trip instead.
@@ -115,4 +122,19 @@ export async function leaveTrip(userId: string, tripId: string) {
       .set({ status: "withdrawn" })
       .where(and(eq(tripApplication.tripId, tripId), eq(tripApplication.applicantId, userId))),
   ]);
+}
+
+// Requests the user has sent to other people's trips (for their profile page).
+export async function listMyApplications(userId: string) {
+  return db.query.tripApplication.findMany({
+    columns: { id: true, status: true, createdAt: true, decidedAt: true },
+    where: (a, { and, eq, inArray }) => and(eq(a.applicantId, userId), inArray(a.status, ["pending", "rejected"])),
+    with: {
+      trip: {
+        columns: { id: true, title: true, destination: true, dateMode: true, startDate: true, endDate: true, targetMonth: true, durationWindow: true },
+        with: { host: { columns: { name: true } } },
+      },
+    },
+    orderBy: (a, { desc }) => desc(a.createdAt),
+  });
 }

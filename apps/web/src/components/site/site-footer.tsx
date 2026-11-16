@@ -19,6 +19,12 @@ export function SiteFooter() {
           <Link href="/#how-it-works" className="hover:text-primary">
             How It Works
           </Link>
+          <Link href="/privacy" className="hover:text-primary">
+            Privacy
+          </Link>
+          <Link href="/terms" className="hover:text-primary">
+            Terms
+          </Link>
         </nav>
       </div>
     </footer>

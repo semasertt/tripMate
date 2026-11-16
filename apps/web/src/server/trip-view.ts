@@ -1,6 +1,8 @@
 import "server-only";
 import { db } from "@tripmate/db";
 import type { TripRole } from "./access";
+import { mediaUrl } from "./media";
+import { hasBlocked, isBlockedEitherWay } from "./safety";
 
 type ProfileRow = NonNullable<Awaited<ReturnType<typeof db.query.profile.findFirst>>>;
 
@@ -12,7 +14,7 @@ function publicPerson(
   return {
     id: u.id,
     name: u.name,
-    image: u.image,
+    image: mediaUrl(u.image),
     homeCity: u.profile?.homeCity ?? null,
     country: u.profile?.country ?? null,
     university: u.profile?.university ?? null,
@@ -43,6 +45,7 @@ export async function getTripView(tripId: string, viewerId: string) {
 
   const role: TripRole = row.members.find((m) => m.userId === viewerId)?.role ?? null;
   if (row.visibility === "private" && !role) return null;
+  if (!role && (await isBlockedEitherWay(viewerId, row.hostId))) return null;
 
   const isMember = role !== null;
   const { host, members, ...trip } = row;
@@ -118,12 +121,14 @@ export async function getPendingApplications(tripId: string) {
 
 export type PendingApplication = Awaited<ReturnType<typeof getPendingApplications>>[number];
 
-// A user's public profile plus their open public trips.
-export async function getPublicProfile(userId: string) {
+// A user's public profile. Hidden from people they blocked; people the viewer blocked
+// are still shown (with an unblock option) so the block can be undone.
+export async function getPublicProfile(userId: string, viewerId: string) {
+  if (userId !== viewerId && (await hasBlocked(userId, viewerId))) return null;
   const u = await db.query.user.findFirst({
     where: (u, { eq }) => eq(u.id, userId),
     ...personColumns,
   });
   if (!u) return null;
-  return publicPerson(u, false);
+  return { ...publicPerson(u, false), blockedByViewer: userId !== viewerId && (await hasBlocked(viewerId, userId)) };
 }

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SignInForm } from "../auth-forms";
+import { Suspense } from "react";
+import { googleEnabled } from "@/lib/auth";
+import { GoogleButton, SignInForm } from "../auth-forms";
+import { Divider, ResetNotice } from "../auth-notices";
 
 export const metadata: Metadata = { title: "Log in" };
 
@@ -11,6 +14,17 @@ export default function LoginPage() {
         <h1 className="text-headline-lg-mobile text-on-surface">Welcome back</h1>
         <p className="text-body-md text-secondary">Log in to continue planning your trips.</p>
       </div>
+
+      <Suspense>
+        <ResetNotice />
+      </Suspense>
+
+      {googleEnabled && (
+        <>
+          <GoogleButton />
+          <Divider />
+        </>
+      )}
 
       <SignInForm />
 

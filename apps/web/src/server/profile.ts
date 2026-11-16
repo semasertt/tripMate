@@ -30,3 +30,12 @@ export async function upsertProfile(userId: string, input: Omit<Profile, "name">
     .values({ userId, ...values })
     .onConflictDoUpdate({ target: schema.profile.userId, set: values });
 }
+
+// Whether the user can sign in with a password (Google-only accounts can't).
+export async function hasPassword(userId: string) {
+  const credential = await db.query.account.findFirst({
+    columns: { id: true },
+    where: (a, { and, eq }) => and(eq(a.userId, userId), eq(a.providerId, "credential")),
+  });
+  return Boolean(credential);
+}

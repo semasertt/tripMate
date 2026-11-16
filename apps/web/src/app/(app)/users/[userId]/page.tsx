@@ -12,46 +12,49 @@ import { firstName } from "@/lib/format";
 import { requireUser } from "@/lib/session";
 import { getPublicProfile } from "@/server/trip-view";
 import { listPublicTripsByHost } from "@/server/trips";
-import { SavedNotice } from "./saved-notice";
+import { BlockButton, ReportDialog } from "@/components/safety-menu";
 
 export const metadata: Metadata = { title: "Profile" };
 
-export default function UserPage({ params, searchParams }: PageProps<"/users/[userId]">) {
+export default function UserPage({ params }: PageProps<"/users/[userId]">) {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-space-xl px-margin-mobile py-space-xl md:px-margin">
       <Suspense fallback={<div className="h-64 animate-pulse rounded-3xl bg-surface-container-low" />}>
-        <UserProfile params={params} searchParams={searchParams} />
+        <UserProfile params={params} />
       </Suspense>
     </div>
   );
 }
 
-async function UserProfile({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ userId: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const [{ userId }, query, viewer] = await Promise.all([params, searchParams, requireUser()]);
-  const person = await getPublicProfile(userId);
+async function UserProfile({ params }: { params: Promise<{ userId: string }> }) {
+  const [{ userId }, viewer] = await Promise.all([params, requireUser()]);
+  const person = await getPublicProfile(userId, viewer.id);
   if (!person) notFound();
-  const trips = await listPublicTripsByHost(userId);
+  const trips = await listPublicTripsByHost(userId, viewer.id);
   const isMe = viewer.id === person.id;
 
   return (
     <>
-      {isMe && query.saved && <SavedNotice welcome={query.saved === "welcome"} />}
+      {person.blockedByViewer && (
+        <p className="rounded-2xl bg-error-container/60 px-4 py-3 text-body-sm text-on-error-container">
+          You blocked {person.name}. You won&apos;t see each other&apos;s trips until you unblock them.
+        </p>
+      )}
       <section className="flex flex-col gap-space-lg rounded-3xl border border-outline-variant/60 bg-surface-container-lowest p-space-lg shadow-level-1 md:flex-row md:items-start md:p-space-xl">
-        <Avatar name={person.name} size="xl" />
+        <Avatar name={person.name} src={person.image} size="xl" />
         <div className="flex flex-1 flex-col gap-space-sm">
           <div className="flex flex-wrap items-center justify-between gap-space-md">
             <h1 className="text-headline-lg-mobile text-on-surface md:text-headline-lg">{person.name}</h1>
-            {isMe && (
+            {isMe ? (
               <Link href="/profile/edit" className={buttonVariants({ variant: "outline", size: "sm" })}>
                 <Pencil data-icon="inline-start" />
                 Edit profile
               </Link>
+            ) : (
+              <div className="flex flex-wrap items-center gap-space-xs">
+                <ReportDialog userId={person.id} name={person.name} />
+                <BlockButton userId={person.id} name={person.name} blocked={person.blockedByViewer} />
+              </div>
             )}
           </div>
           <div className="flex flex-wrap gap-x-space-lg gap-y-1 text-body-sm text-secondary">

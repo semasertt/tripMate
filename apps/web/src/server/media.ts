@@ -4,8 +4,7 @@ import { deleteObject } from "./storage";
 
 const { photo, trip, user } = schema;
 
-// Media URLs go through /api/media so access is checked on every view.
-export const mediaUrl = (key: string | null | undefined) => (key ? `/api/media/${key}` : null);
+export { mediaUrl } from "@/lib/media-url";
 
 // Every R2 object that disappears with this account: the avatar, photos they uploaded,
 // and photos in trips they host (those trips are deleted with them).

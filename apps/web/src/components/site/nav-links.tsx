@@ -47,7 +47,7 @@ export function MobileNav() {
     { href: "/explore", label: "Explore", icon: Compass },
     { href: "/trips", label: "My Trips", icon: Luggage },
     { href: "/trips/new", label: "Plan", icon: Plus },
-    { href: "/profile/edit", label: "Profile", icon: UserRound },
+    { href: "/profile", label: "Profile", icon: UserRound },
   ];
 
   return (

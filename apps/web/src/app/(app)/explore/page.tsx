@@ -99,9 +99,9 @@ export default function ExplorePage({ searchParams }: PageProps<"/explore">) {
 }
 
 async function Results({ searchParams }: { searchParams: Promise<Params> }) {
-  await requireUser();
+  const user = await requireUser();
   const filters = parseFilters(await searchParams);
-  const trips = await listPublicTrips(filters);
+  const trips = await listPublicTrips({ ...filters, viewerId: user.id });
 
   const chips: { key: keyof ExploreFilters; value: string; label: string }[] = [
     { key: "budget", value: "low", label: "🎒 Low budget" },

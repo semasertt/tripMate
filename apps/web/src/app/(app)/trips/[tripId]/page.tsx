@@ -27,8 +27,9 @@ async function Trip({
   // Members get the planner; everyone else sees the public trip page with the apply flow.
   if (!view.role) return <TripDetails view={view} viewerId={user.id} />;
 
-  const tab: PlannerTab = query.tab === "budget" || query.tab === "buddies" ? query.tab : "overview";
-  return <Planner view={view} tab={tab} />;
+  const tabs: PlannerTab[] = ["budget", "buddies", "journal"];
+  const tab = tabs.find((t) => t === query.tab) ?? "overview";
+  return <Planner view={view} tab={tab} viewerId={user.id} />;
 }
 
 function TripSkeleton() {

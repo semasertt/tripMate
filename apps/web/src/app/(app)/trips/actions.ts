@@ -5,6 +5,7 @@ import {
   activitySchema,
   checklistItemSchema,
   expenseSchema,
+  memorySchema,
   toFieldErrors,
   transportSchema,
   tripApplicationSchema,
@@ -16,6 +17,7 @@ import { formValues, type ActionState } from "@/lib/action-state";
 import { requireUser } from "@/lib/session";
 import * as applications from "@/server/applications";
 import { ServiceError } from "@/server/errors";
+import * as journal from "@/server/journal";
 import * as plan from "@/server/plan";
 import { runAction, runService } from "@/server/run-action";
 import * as trips from "@/server/trips";
@@ -144,4 +146,20 @@ export async function toggleChecklistItemAction(tripId: string, itemId: string) 
 export async function deleteChecklistItemAction(tripId: string, itemId: string) {
   const user = await requireUser();
   return runService(() => plan.deleteChecklistItem(user.id, tripId, itemId));
+}
+
+// --- Journal -------------------------------------------------------------------
+
+export async function addMemoryAction(tripId: string, _prev: ActionState, formData: FormData) {
+  return runAction(memorySchema, formValues(formData), (userId, data) => journal.addMemory(userId, tripId, data));
+}
+
+export async function deleteMemoryAction(tripId: string, memoryId: string) {
+  const user = await requireUser();
+  return runService(() => journal.deleteMemory(user.id, tripId, memoryId));
+}
+
+export async function deletePhotoAction(tripId: string, photoId: string) {
+  const user = await requireUser();
+  return runService(() => journal.deletePhoto(user.id, tripId, photoId));
 }

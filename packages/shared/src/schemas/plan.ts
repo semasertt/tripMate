@@ -60,3 +60,11 @@ export const checklistItemSchema = z.object({
 });
 
 export type ChecklistItemData = z.output<typeof checklistItemSchema>;
+
+export const memorySchema = z.object({
+  memoryDate: z.iso.date({ error: "Pick a date" }),
+  place: optionalText(80),
+  body: z.string().trim().min(1, "Write a few words").max(1000),
+});
+
+export type MemoryData = z.output<typeof memorySchema>;

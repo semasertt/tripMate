@@ -2,6 +2,7 @@ import {
   ArrowRight,
   AtSign,
   BedDouble,
+  BookOpen,
   Bus,
   Calendar,
   CircleCheck,
@@ -66,9 +67,10 @@ import {
   toggleChecklistItemAction,
 } from "../actions";
 import { AccommodationDialog, ActivityDialog, ChecklistDialog, ExpenseDialog, TransportDialog } from "./plan-dialogs";
+import { JournalTab } from "./journal";
 import { ActivitiesList, ShareButton } from "./planner-client";
 
-export type PlannerTab = "overview" | "budget" | "buddies";
+export type PlannerTab = "overview" | "budget" | "buddies" | "journal";
 
 const TRANSPORT_ICONS: Record<TransportMode, LucideIcon> = {
   bus: Bus,
@@ -80,7 +82,7 @@ const TRANSPORT_ICONS: Record<TransportMode, LucideIcon> = {
 };
 
 // Design: "Personal Trip Dashboard & Planner".
-export async function Planner({ view, tab }: { view: TripView; tab: PlannerTab }) {
+export async function Planner({ view, tab, viewerId }: { view: TripView; tab: PlannerTab; viewerId: string }) {
   const { trip, role } = view;
   const isHost = role === "host";
   const [plan, pending] = await Promise.all([
@@ -100,6 +102,7 @@ export async function Planner({ view, tab }: { view: TripView; tab: PlannerTab }
       icon: Wallet,
     },
     { id: "buddies", label: `Travel Buddies (${buddies})`, icon: Users },
+    { id: "journal", label: "Journal & Memories", icon: BookOpen },
   ];
 
   const heroActions = (trip.visibility === "public" || isHost) && (
@@ -211,6 +214,7 @@ export async function Planner({ view, tab }: { view: TripView; tab: PlannerTab }
       {tab === "overview" && <Overview view={view} plan={plan} days={days} spent={spent} pendingCount={pending.length} />}
       {tab === "budget" && <Budget view={view} plan={plan} spent={spent} />}
       {tab === "buddies" && <Buddies view={view} pending={pending} />}
+      {tab === "journal" && <JournalTab view={view} viewerId={viewerId} />}
     </div>
   );
 }
@@ -352,7 +356,7 @@ function Overview({
           <ul className="flex flex-col gap-space-md">
             {view.members.map((m) => (
               <li key={m.person.id} className="flex items-center gap-space-md">
-                <Avatar name={m.person.name} />
+                <Avatar name={m.person.name} src={m.person.image} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-label-md text-on-surface">{m.person.name}</p>
                   {m.person.university && <p className="truncate text-label-sm font-normal text-secondary">{m.person.university}</p>}
@@ -570,7 +574,7 @@ function Buddies({ view, pending }: { view: TripView; pending: Awaited<ReturnTyp
               pending.map((a) => (
                 <ItemRow key={a.id} className="flex-col">
                   <div className="flex items-center gap-space-md">
-                    <Avatar name={a.person.name} size="lg" />
+                    <Avatar name={a.person.name} src={a.person.image} size="lg" />
                     <div className="min-w-0 flex-1">
                       <Link href={`/users/${a.person.id}`} className="text-title-sm text-on-surface hover:text-primary">
                         {a.person.name}
@@ -618,7 +622,7 @@ function Buddies({ view, pending }: { view: TripView; pending: Awaited<ReturnTyp
         <Panel icon={Users} title="On this trip" subtitle="Contact details are only visible to people on this trip.">
           {view.members.map((m) => (
             <ItemRow key={m.person.id}>
-              <Avatar name={m.person.name} size="lg" />
+              <Avatar name={m.person.name} src={m.person.image} size="lg" />
               <div className="min-w-0 flex-1">
                 <p className="flex items-center gap-space-sm text-title-sm text-on-surface">
                   <Link href={`/users/${m.person.id}`} className="hover:text-primary">

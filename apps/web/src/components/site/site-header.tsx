@@ -3,7 +3,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Logo } from "@/components/logo";
 import { buttonVariants } from "@/components/ui/button";
+import { mediaUrl } from "@/lib/media-url";
 import { getSession } from "@/lib/session";
+import { isAdmin } from "@/server/safety";
 import { signOutAction } from "@/app/(app)/actions";
 import { MobileNav, NavLinks, NavLinksView } from "./nav-links";
 import { UserMenu } from "./user-menu";
@@ -59,14 +61,14 @@ async function HeaderActions() {
     );
   }
 
-  const { id, name, email } = session.user;
+  const { id, name, email, image } = session.user;
   return (
     <>
       <Link href="/trips/new" className={buttonVariants({ className: "hidden md:inline-flex" })}>
         <Plus data-icon="inline-start" />
         Plan a Trip
       </Link>
-      <UserMenu user={{ id, name, email }} signOut={signOutAction} />
+      <UserMenu user={{ id, name, email, image: mediaUrl(image) }} isAdmin={isAdmin(email)} signOut={signOutAction} />
     </>
   );
 }

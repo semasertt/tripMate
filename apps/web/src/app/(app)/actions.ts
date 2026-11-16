@@ -30,5 +30,5 @@ export async function saveProfileAction(_prev: ActionState, formData: FormData):
   await upsertProfile(user.id, profile);
 
   // The profile page shows a confirmation (or a welcome for first-time setup).
-  redirect(`/users/${user.id}?saved=${isNew ? "welcome" : "1"}`);
+  redirect(`/profile?saved=${isNew ? "welcome" : "1"}`);
 }
