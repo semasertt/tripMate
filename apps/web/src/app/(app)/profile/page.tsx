@@ -16,12 +16,13 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { APPLICATION_STATUS_LABELS, TRAVEL_STYLE_LABELS, TRIP_STATUS_LABELS } from "@tripmate/shared";
 import { Avatar } from "@/components/avatar";
+import { HappeningNow } from "@/components/happening-now";
 import { OnThisDay } from "@/components/on-this-day";
 import { SavedNotice } from "@/components/saved-notice";
 import { TripCover } from "@/components/trip-cover";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { formatDate, formatTripDates, pluralize } from "@/lib/format";
+import { formatDate, formatTripDates, pluralize, tripPhase } from "@/lib/format";
 import { mediaUrl } from "@/lib/media-url";
 import { requireUser } from "@/lib/session";
 import { cn } from "@/lib/utils";
@@ -54,8 +55,9 @@ async function MyProfile({ searchParams }: { searchParams: Promise<Record<string
     searchParams,
   ]);
 
-  const upcoming = trips.filter((t) => t.status !== "completed");
-  const past = trips.filter((t) => t.status === "completed").reverse();
+  const now = trips.filter((t) => tripPhase(t) === "now");
+  const upcoming = trips.filter((t) => tripPhase(t) === "upcoming");
+  const past = trips.filter((t) => tripPhase(t) === "past").reverse();
   const hosting = trips.filter((t) => t.role === "host");
   const countries = new Set(past.map((t) => t.destination.split(",").at(-1)!.trim()).filter(Boolean));
 
@@ -124,9 +126,11 @@ async function MyProfile({ searchParams }: { searchParams: Promise<Record<string
 
       <div className="grid gap-space-lg lg:grid-cols-[1fr_22rem] lg:items-start [&>*]:min-w-0">
         <div className="flex flex-col gap-space-lg">
+          <HappeningNow trips={now} />
+
           {/* Stats */}
           <div className="grid grid-cols-2 gap-gutter-mobile sm:grid-cols-4">
-            <Stat label="Upcoming" value={upcoming.length} />
+            <Stat label="Upcoming" value={upcoming.length + now.length} />
             <Stat label="Hosting" value={hosting.length} />
             <Stat label="Completed" value={past.length} />
             <Stat label="Countries" value={countries.size} />

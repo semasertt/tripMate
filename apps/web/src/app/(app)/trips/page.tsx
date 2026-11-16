@@ -2,11 +2,12 @@ import { BookOpen, Building, CircleCheck, Globe, Lightbulb, Luggage, Plus } from
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { HappeningNow } from "@/components/happening-now";
 import { MyTripCard } from "@/components/my-trip-card";
 import { OnThisDay } from "@/components/on-this-day";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { pluralize } from "@/lib/format";
+import { pluralize, tripPhase } from "@/lib/format";
 import { requireUser } from "@/lib/session";
 import { cn } from "@/lib/utils";
 import { getProfile } from "@/server/profile";
@@ -45,8 +46,9 @@ async function Trips({ searchParams }: { searchParams: Promise<Record<string, st
   const [trips, profile, query] = await Promise.all([listMyTrips(user.id), getProfile(user.id), searchParams]);
 
   const tab: Tab = query.tab === "past" ? "past" : "upcoming";
-  const past = trips.filter((t) => t.status === "completed");
-  const upcoming = trips.filter((t) => t.status !== "completed");
+  const now = trips.filter((t) => tripPhase(t) === "now");
+  const past = trips.filter((t) => tripPhase(t) === "past");
+  const upcoming = trips.filter((t) => tripPhase(t) === "upcoming");
   const shown = tab === "past" ? [...past].reverse() : upcoming;
 
   // Stats from completed trips. Destinations are free text ("Berlin, Germany"), so the
@@ -80,6 +82,8 @@ async function Trips({ searchParams }: { searchParams: Promise<Record<string, st
           </Link>
         </Stat>
       </div>
+
+      <HappeningNow trips={now} />
 
       <div className="flex gap-space-lg border-b border-outline-variant/60">
         {(

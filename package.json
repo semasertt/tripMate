@@ -14,7 +14,7 @@
     "db:push": "npm run push -w @tripmate/db",
     "db:studio": "npm run studio -w @tripmate/db",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "db:seed": "npm run seed -w @tripmate/web",
+    "db:seed": "npm run seed -w @tripmate/web --",
     "test:e2e": "npm run test:e2e -w @tripmate/web"
   },
   "engines": {

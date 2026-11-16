@@ -46,7 +46,7 @@ export function ProfileForm({ isNew, defaults }: { isNew: boolean; defaults: Pro
             <Input id="homeCity" name="homeCity" placeholder="Poznań" autoComplete="address-level2" defaultValue={values.homeCity} required {...invalid("homeCity")} />
           </FormField>
           <FormField id="country" label="Home country" error={errors.country}>
-            <Input id="country" name="country" placeholder="Turkey" autoComplete="country-name" defaultValue={values.country} required {...invalid("country")} />
+            <Input id="country" name="country" placeholder="Türkiye" autoComplete="country-name" defaultValue={values.country} required {...invalid("country")} />
           </FormField>
         </div>
 

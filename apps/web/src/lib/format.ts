@@ -104,3 +104,18 @@ export const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name;
 export function pluralize(count: number, one: string, many = `${one}s`) {
   return `${count} ${count === 1 ? one : many}`;
 }
+
+export type TripPhase = "now" | "upcoming" | "past";
+
+// Where a trip sits in time: marked completed or already over → past; exact dates spanning
+// today → now. Flexible trips are past once their target month has ended.
+export function tripPhase(trip: TripDates & { status: string }, today = new Date().toISOString().slice(0, 10)): TripPhase {
+  if (trip.status === "completed") return "past";
+  if (trip.dateMode === "exact" && trip.startDate && trip.endDate) {
+    if (trip.endDate < today) return "past";
+    if (trip.startDate <= today) return "now";
+    return "upcoming";
+  }
+  if (trip.targetMonth && trip.targetMonth < today.slice(0, 7)) return "past";
+  return "upcoming";
+}

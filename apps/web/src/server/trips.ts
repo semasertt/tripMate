@@ -146,8 +146,11 @@ export async function listPublicTrips(filters: ExploreFilters) {
       travelStyles: trip.travelStyles,
       buddiesWantedMin: trip.buddiesWantedMin,
       buddiesWantedMax: trip.buddiesWantedMax,
+      budgetTarget: trip.budgetTarget,
+      currency: trip.currency,
+      vibeDescription: trip.vibeDescription,
       acceptedBuddies,
-      host: { id: user.id, name: user.name, image: user.image, university: profile.university },
+      host: { id: user.id, name: user.name, image: user.image, university: profile.university, homeCity: profile.homeCity },
     })
     .from(trip)
     .innerJoin(user, eq(user.id, trip.hostId))

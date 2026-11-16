@@ -4,6 +4,9 @@
 //
 // Every sample account uses the password: tripmate123
 // Log in as demo@example.com to see every role: host, buddy, applicant, declined, past trips.
+//
+// `npm run db:seed -- --for you@example.org` also gives that existing account sample trips
+// (happening now, upcoming, private, past with memories, sent requests) and fills an empty profile.
 
 import path from "node:path";
 import { config } from "dotenv";
@@ -11,7 +14,7 @@ import { config } from "dotenv";
 config({ path: path.resolve(import.meta.dirname, "../../../.env"), quiet: true });
 
 const { hashPassword } = await import("better-auth/crypto");
-const { db, schema, inArray } = await import("@tripmate/db");
+const { and, db, eq, schema, inArray } = await import("@tripmate/db");
 type TripInsert = typeof schema.trip.$inferInsert;
 
 const PASSWORD = "tripmate123";
@@ -33,21 +36,23 @@ const yearAgo = (offset: number) => {
 };
 
 const people = {
-  demo: { name: "Deniz Demir", city: "Poznań", country: "Turkey", uni: "Adam Mickiewicz University", gender: "woman", styles: ["culture_museums", "food_street_eats", "budget_traveler"], bio: "Living in Poznań this year. Night trains, flea markets and too much coffee.", ig: "deniz.travels", wa: "+48 600 100 200" },
+  demo: { name: "Deniz Demir", city: "Poznań", country: "Türkiye", uni: "Adam Mickiewicz University", gender: "woman", styles: ["culture_museums", "food_street_eats", "budget_traveler"], bio: "Living in Poznań this year. Night trains, flea markets and too much coffee.", ig: "deniz.travels", wa: "+48 600 100 200" },
   sophie: { name: "Sophie Martin", city: "Poznań", country: "France", uni: "AMU Poznań", gender: "woman", styles: ["culture_museums", "photography"], bio: "Lover of film cameras, indie bookstores and spontaneous weekend trains.", ig: "sophie.frames", wa: "+33 6 12 34 56 78" },
   lucas: { name: "Lucas Klein", city: "Dresden", country: "Germany", uni: "TU Dresden", gender: "man", styles: ["nature_walk", "photography"], bio: "Hiking whenever possible. I always bring snacks.", ig: "lucas.hikes", wa: "+49 151 2345 6789" },
   elena: { name: "Elena Rossi", city: "Berlin", country: "Greece", uni: "Humboldt University", gender: "woman", styles: ["flea_markets_vintage", "nightlife"], bio: "Vintage hunter living in Kreuzberg. Ask me about the best falafel.", ig: "elena.vintage", wa: null },
   marco: { name: "Marco Bianchi", city: "Poznań", country: "Italy", uni: "Poznań University of Technology", gender: "man", styles: ["nightlife", "food_street_eats"], bio: "From Bologna, so yes, I will judge the pasta.", ig: "marco.bnc", wa: "+39 333 123 4567" },
-  ayse: { name: "Ayşe Yılmaz", city: "Poznań", country: "Turkey", uni: "Poznań University of Technology", gender: "woman", styles: ["budget_traveler", "nature_walk"], bio: "Engineering student, budget traveller, sunrise chaser.", ig: "ayse.yilmaz", wa: "+90 532 000 1122" },
+  ayse: { name: "Ayşe Yılmaz", city: "Poznań", country: "Türkiye", uni: "Poznań University of Technology", gender: "woman", styles: ["budget_traveler", "nature_walk"], bio: "Engineering student, budget traveller, sunrise chaser.", ig: "ayse.yilmaz", wa: "+90 532 000 1122" },
   jonas: { name: "Jonas Berg", city: "Copenhagen", country: "Denmark", uni: "Copenhagen Business School", gender: "man", styles: ["photography", "culture_museums"], bio: "Architecture nerd. I plan by bike routes.", ig: "jonas.berg", wa: null },
   anja: { name: "Anja Novak", city: "Budapest", country: "Slovenia", uni: "Corvinus University", gender: "woman", styles: ["nightlife", "food_street_eats"], bio: "Thermal baths in winter, ruin bars all year round.", ig: "anja.nvk", wa: "+386 41 234 567" },
   mateo: { name: "Mateo García", city: "Vienna", country: "Spain", uni: "University of Vienna", gender: "man", styles: ["culture_museums"], bio: "Museum quarter regular. I know where the student discounts are.", ig: "mateo.g", wa: "+34 612 345 678" },
-  zeynep: { name: "Zeynep Kaya", city: "Warsaw", country: "Turkey", uni: "University of Warsaw", gender: "woman", styles: ["food_street_eats", "culture_museums"], bio: "Pierogi taste-tester. Always up for a day trip.", ig: "zeynep.kaya", wa: "+48 601 222 333" },
+  zeynep: { name: "Zeynep Kaya", city: "Warsaw", country: "Türkiye", uni: "University of Warsaw", gender: "woman", styles: ["food_street_eats", "culture_museums"], bio: "Pierogi taste-tester. Always up for a day trip.", ig: "zeynep.kaya", wa: "+48 601 222 333" },
   liam: { name: "Liam O'Connor", city: "Kraków", country: "Ireland", uni: "Jagiellonian University", gender: "man", styles: ["nature_walk", "nightlife"], bio: "Mountains on Saturday, pubs on Sunday.", ig: "liam.oc", wa: null },
   clara: { name: "Clara Dubois", city: "Prague", country: "Belgium", uni: "Charles University", gender: "woman", styles: ["flea_markets_vintage", "photography"], bio: "Collecting postcards from every city I visit.", ig: "clara.dbs", wa: "+32 470 12 34 56" },
 } as const;
 
 type Key = keyof typeof people;
+// "me" is the real account passed with --for.
+type Who = Key | "me";
 const emailOf = (key: Key) => `${key}@example.com`;
 
 async function main() {
@@ -56,7 +61,7 @@ async function main() {
   await db.delete(schema.user).where(inArray(schema.user.email, emails));
 
   const hash = await hashPassword(PASSWORD);
-  const ids = {} as Record<Key, string>;
+  const ids = {} as Record<Who, string>;
   for (const key of Object.keys(people) as Key[]) {
     const p = people[key];
     const id = crypto.randomUUID().replaceAll("-", "");
@@ -77,10 +82,10 @@ async function main() {
   }
 
   type TripSeed = Omit<TripInsert, "hostId" | "id"> & {
-    host: Key;
-    buddies?: Key[];
-    pending?: [Key, string][];
-    declined?: Key[];
+    host: Who;
+    buddies?: Who[];
+    pending?: [Who, string][];
+    declined?: Who[];
     plan?: (tripId: string) => Promise<void>;
   };
 
@@ -110,11 +115,11 @@ async function main() {
     db.insert(schema.activity).values(
       rows.map(([title, dayIndex, startTime, estimatedCost, description, isDone], i) => ({ tripId, title, dayIndex, startTime, estimatedCost, description, isDone: isDone ?? false, sortOrder: i })),
     );
-  const expenses = (tripId: string, rows: [Key, (typeof schema.expense.$inferInsert)["category"], number, string][]) =>
+  const expenses = (tripId: string, rows: [Who, (typeof schema.expense.$inferInsert)["category"], number, string][]) =>
     db.insert(schema.expense).values(rows.map(([who, category, amount, description]) => ({ tripId, paidById: ids[who], category, amount, description })));
   const checklist = (tripId: string, labels: [string, boolean][]) =>
     db.insert(schema.checklistItem).values(labels.map(([label, isDone], i) => ({ tripId, label, isDone, sortOrder: i })));
-  const memories = (tripId: string, rows: [Key, string, string, string][]) =>
+  const memories = (tripId: string, rows: [Who, string, string, string][]) =>
     db.insert(schema.memory).values(rows.map(([who, memoryDate, place, body]) => ({ tripId, authorId: ids[who], memoryDate, place, body })));
 
   // --- Deniz (demo) as host --------------------------------------------------------
@@ -448,6 +453,192 @@ async function main() {
     buddiesWantedMax: 3,
     vibeDescription: "Early train, dwarf hunting, back by midnight. Cheapest day out possible.",
   });
+
+  // --- An existing real account (--for <email>) -------------------------------------
+  async function seedForAccount(email: string) {
+    const me = await db.query.user.findFirst({
+      columns: { id: true, name: true },
+      where: (u, { eq }) => eq(u.email, email.toLowerCase()),
+    });
+    if (!me) {
+      console.error(`No account with email ${email}. Sign up first, then re-run.`);
+      return;
+    }
+    ids.me = me.id;
+
+    // Replace the trips this function created last time; the account's own trips are never touched.
+    const titles = ["Prague Autumn Weekend", "Amsterdam Festival of Lights", "Vienna Solo Museum Day", "Berlin Techno & Museums", "Wrocław Old Town Weekend"];
+    await db.delete(schema.trip).where(and(eq(schema.trip.hostId, me.id), inArray(schema.trip.title, titles)));
+
+    const existing = await db.query.profile.findFirst({ where: (p, { eq }) => eq(p.userId, me.id) });
+    if (!existing) {
+      await db.insert(schema.profile).values({
+        userId: me.id,
+        homeCity: "Poznań",
+        country: "Türkiye",
+        bio: "Sample profile filled in by the seed — edit me!",
+        travelStyles: ["culture_museums", "food_street_eats", "photography"],
+      });
+    }
+
+    // Happening now: started yesterday, ends tomorrow.
+    await createTrip({
+      host: "me",
+      visibility: "public",
+      title: "Prague Autumn Weekend",
+      destination: "Prague, Czech Republic",
+      departureCity: "Poznań",
+      dateMode: "exact",
+      startDate: day(-1),
+      endDate: day(1),
+      budgetStyle: "balanced",
+      budgetTarget: 180,
+      travelStyles: ["culture_museums", "food_street_eats"],
+      buddiesWantedMin: 2,
+      buddiesWantedMax: 2,
+      vibeDescription: "Castle walk, Charles Bridge at sunrise and way too much trdelník.",
+      buddies: ["sophie", "marco"],
+      plan: async (id) => {
+        await transports(id, [
+          { mode: "bus", title: "FlixBus to Prague", fromPlace: "Poznań", toPlace: "Praha ÚAN Florenc", departAt: at(day(-1), "06:30"), arriveAt: at(day(-1), "13:10"), cost: 24, bookingStatus: "booked" },
+          { mode: "bus", title: "FlixBus home", fromPlace: "Praha ÚAN Florenc", toPlace: "Poznań", departAt: at(day(1), "17:00"), arriveAt: at(day(1), "23:40"), cost: 24, bookingStatus: "booked" },
+        ]);
+        await stays(id, [
+          { name: "Hostel Mosaic House", address: "Nové Město", checkInAt: at(day(-1), "15:00"), checkOutAt: at(day(1), "11:00"), roomInfo: "Private triple room", cost: 55, bookingStatus: "booked" },
+        ]);
+        await activities(id, [
+          ["Old Town Square & Astronomical Clock", 1, "15:30", null, null, true],
+          ["Prague Castle & St. Vitus", 2, "10:00", 15, "Student ticket", true],
+          ["Lennon Wall & Kampa", 2, "15:00", null, null],
+          ["Charles Bridge at sunrise", 3, "06:45", null, "Worth the early alarm"],
+        ]);
+        await expenses(id, [
+          ["me", "transport", 24, "FlixBus"],
+          ["me", "accommodation", 55, "Hostel"],
+          ["sophie", "activities_food", 18, "Dinner at Lokál"],
+          ["marco", "activities_food", 9, "Trdelník round"],
+        ]);
+        await checklist(id, [
+          ["ID card", true],
+          ["Czech crowns for the tram", true],
+          ["Power bank", false],
+        ]);
+        await memories(id, [
+          ["me", day(-1), "Old Town Square", "The Astronomical Clock show lasted 45 seconds and we still clapped."],
+          ["sophie", day(0), "Prague Castle", "Golden hour from the castle gardens — the whole city glowing."],
+        ]);
+      },
+    });
+
+    await createTrip({
+      host: "me",
+      visibility: "public",
+      title: "Amsterdam Festival of Lights",
+      destination: "Amsterdam, Netherlands",
+      departureCity: "Poznań",
+      dateMode: "exact",
+      startDate: day(24),
+      endDate: day(27),
+      budgetStyle: "balanced",
+      budgetTarget: 300,
+      travelStyles: ["photography", "culture_museums"],
+      buddiesWantedMin: 2,
+      buddiesWantedMax: 3,
+      vibeDescription: "Canal boat tour through the light art installations, museums by day. Looking for 2–3 easygoing people.",
+      buddies: ["ayse"],
+      pending: [
+        ["lucas", "I'd love to photograph the light installations — I can bring a tripod for everyone!"],
+        ["elena", "Hi! I've never been to Amsterdam and the festival looks magical."],
+      ],
+      plan: async (id) => {
+        await activities(id, [
+          ["Light festival canal cruise", 1, "19:00", 25, null],
+          ["Rijksmuseum", 2, "10:00", 22.5, null],
+        ]);
+      },
+    });
+
+    await createTrip({
+      host: "me",
+      visibility: "private",
+      title: "Vienna Solo Museum Day",
+      destination: "Vienna, Austria",
+      departureCity: "Poznań",
+      dateMode: "flexible",
+      targetMonth: month(2),
+      durationWindow: "day_trip",
+      budgetStyle: "low",
+      travelStyles: ["culture_museums"],
+      vibeDescription: "Just me, the Albertina and a Sachertorte.",
+    });
+
+    // Past: a month ago, and one exactly a year ago (shows up in "On This Day").
+    await createTrip({
+      host: "me",
+      visibility: "public",
+      status: "completed",
+      title: "Berlin Techno & Museums",
+      destination: "Berlin, Germany",
+      departureCity: "Poznań",
+      dateMode: "exact",
+      startDate: day(-34),
+      endDate: day(-32),
+      budgetStyle: "low",
+      budgetTarget: 120,
+      travelStyles: ["nightlife", "culture_museums"],
+      buddiesWantedMax: 2,
+      vibeDescription: "Museum Island by day, Berlin nights by night.",
+      buddies: ["elena"],
+      plan: async (id) => {
+        await expenses(id, [
+          ["me", "transport", 19, "Train"],
+          ["elena", "accommodation", 38, "Hostel"],
+          ["me", "activities_food", 27, "Museum pass + döner"],
+        ]);
+        await memories(id, [["me", day(-33), "Museum Island", "Saw Nefertiti, then danced until 5am. Balance."]]);
+      },
+    });
+
+    await createTrip({
+      host: "me",
+      visibility: "private",
+      status: "completed",
+      title: "Wrocław Old Town Weekend",
+      destination: "Wrocław, Poland",
+      departureCity: "Poznań",
+      dateMode: "exact",
+      startDate: yearAgo(-1),
+      endDate: yearAgo(1),
+      budgetStyle: "low",
+      currency: "PLN",
+      travelStyles: ["photography"],
+      plan: async (id) => {
+        await memories(id, [["me", yearAgo(0), "Rynek", "First solo trip of the year. Counted 21 dwarf statues and found the best hot chocolate."]]);
+      },
+    });
+
+    // Joined someone else's upcoming trip, and sent two requests (one pending, one declined).
+    const hostedBy = async (who: Key) =>
+      (await db.select({ id: schema.trip.id }).from(schema.trip).where(eq(schema.trip.hostId, ids[who])))[0]?.id;
+    const budapest = await hostedBy("anja");
+    if (budapest) {
+      await db.insert(schema.tripMember).values({ tripId: budapest, userId: me.id, role: "member" });
+      await db.insert(schema.tripApplication).values({ tripId: budapest, applicantId: me.id, status: "accepted", message: "Thermal baths in winter? I'm in!", decidedAt: new Date() });
+    }
+    const zakopane = await hostedBy("liam");
+    if (zakopane) {
+      await db.insert(schema.tripApplication).values({ tripId: zakopane, applicantId: me.id, status: "pending", message: "I've always wanted to see Morskie Oko in the snow!" });
+    }
+    const vienna = await hostedBy("mateo");
+    if (vienna) {
+      await db.insert(schema.tripApplication).values({ tripId: vienna, applicantId: me.id, status: "rejected", message: "Would love to join the museum quarter tour.", decidedAt: new Date() });
+    }
+
+    console.log(`Added sample trips to ${me.name} (${email}).`);
+  }
+
+  const forIndex = process.argv.indexOf("--for");
+  if (forIndex !== -1 && process.argv[forIndex + 1]) await seedForAccount(process.argv[forIndex + 1]!);
 
   const count = await db.$count(schema.trip);
   console.log(`Seeded ${Object.keys(people).length} travellers and their trips (${count} trips in the database).`);

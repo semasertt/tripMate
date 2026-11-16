@@ -10,13 +10,14 @@ import { signOutAction } from "@/app/(app)/actions";
 import { MobileNav, NavLinks, NavLinksView } from "./nav-links";
 import { UserMenu } from "./user-menu";
 
+// Floating pill header: a rounded white bar that hovers over the page with a soft shadow.
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-outline-variant/60 bg-surface-container-lowest/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-space-md px-margin-mobile md:h-18 md:gap-space-lg md:px-margin">
+    <header className="sticky top-0 z-30 px-space-sm pt-space-sm md:px-space-md md:pt-space-md">
+      <div className="mx-auto flex h-14 w-full max-w-7xl items-center gap-space-md rounded-full border border-outline-variant/50 bg-surface-container-lowest/85 pr-space-sm pl-space-md shadow-level-2 backdrop-blur-md md:h-16 md:gap-space-lg md:pl-space-lg">
         <Logo />
 
-        <form action="/explore" role="search" className="hidden flex-1 lg:block lg:max-w-xs">
+        <form action="/explore" role="search" className="hidden w-64 lg:block xl:w-80">
           <label className="relative block">
             <span className="sr-only">Search trips or cities</span>
             <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-secondary" />
@@ -28,13 +29,13 @@ export function SiteHeader() {
           </label>
         </form>
 
-        <div className="flex flex-1 justify-center lg:flex-none">
+        <div className="ml-auto flex lg:mx-auto">
           <Suspense fallback={<NavLinksView pathname="" />}>
             <NavLinks />
           </Suspense>
         </div>
 
-        <div className="ml-auto flex items-center gap-space-md">
+        <div className="flex items-center gap-space-sm md:gap-space-md">
           <Suspense fallback={<div className="size-10" />}>
             <HeaderActions />
           </Suspense>

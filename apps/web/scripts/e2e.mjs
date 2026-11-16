@@ -108,7 +108,7 @@ async function main() {
   check("profile update → /profile?saved=1", r.redirect?.startsWith("/profile?saved=1"), r.fieldErrors ?? r.error);
   r = await page(H, "/profile?saved=1");
   check("profile page shows saved notice, edit button, tabs", r.html.includes("Profile saved") && r.html.includes("Edit profile") && r.html.includes("Planned by me"));
-  r = await call(A, "saveProfileAction", [{}], { name: "Ali Applicant", homeCity: "Poznań", country: "Turkey", gender: "man", whatsapp: "+90 555 000 0000" });
+  r = await call(A, "saveProfileAction", [{}], { name: "Ali Applicant", homeCity: "Poznań", country: "Türkiye", gender: "man", whatsapp: "+90 555 000 0000" });
   check("applicant profile", r.redirect?.startsWith("/profile"), r.fieldErrors ?? r.error);
   r = await call(A, "saveProfileAction", [{}], { name: "Ali", homeCity: "", country: "", instagram: "bad handle!" });
   check("profile validation", ["homeCity", "instagram"].every((k) => r.fieldErrors?.includes(k)), r.fieldErrors);
@@ -124,6 +124,21 @@ async function main() {
   check("explore lists public, hides private", r.html.includes("Berlin Weekend &amp;") && !r.html.includes("Secret Prague"));
   r = await page(A, `/trips/${privateId}`);
   check("private trip 404 for others", r.html.includes("Trip not found"));
+
+  // --- Trip phases: happening now, and over-but-not-marked-completed counts as past
+  const iso = (offset) => new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() + offset)).toISOString().slice(0, 10);
+  r = await call(H, "saveTripAction", [null, {}], tripForm({ visibility: "private", title: "Ongoing Gdańsk", destination: "Gdańsk", dateMode: "exact", startDate: iso(-1), endDate: iso(1) }));
+  check("create ongoing trip", !!idFrom(r), r.fieldErrors ?? r.error);
+  r = await call(H, "saveTripAction", [null, {}], tripForm({ visibility: "private", title: "Finished Łódź", destination: "Łódź", dateMode: "exact", startDate: iso(-10), endDate: iso(-8) }));
+  check("create finished trip", !!idFrom(r), r.fieldErrors ?? r.error);
+  r = await page(H, "/trips");
+  check("My Trips: Happening now section with day counter", r.html.includes("Happening now") && r.html.includes("Ongoing Gdańsk") && /Day <!-- -->2<!-- --> of <!-- -->3/.test(r.html));
+  r = await page(H, "/trips?tab=past");
+  check("ended trip shows under past without marking completed", r.html.includes("Finished Łódź"));
+  r = await page(H, "/profile?tab=past");
+  check("profile: past tab + happening now", r.html.includes("Finished Łódź") && r.html.includes("Happening now"));
+  r = await page(H, "/profile");
+  check("profile: upcoming excludes ongoing and past", r.html.includes("Berlin Weekend &amp;") && !/Upcoming[\s\S]*Finished Łódź[\s\S]*About me/.test(r.html.split("Happening now")[1] ?? ""));
 
   // --- Planner + journal
   r = await call(H, "saveActivityAction", [tripId, null, {}], { title: "Mauerpark", dayIndex: "1", startTime: "11:00", estimatedCost: "" });
